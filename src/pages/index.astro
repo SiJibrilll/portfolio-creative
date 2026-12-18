@@ -1,0 +1,454 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import {
+  getArtworksData,
+  getProjectsData,
+  getSiteData,
+  STICKER_BG,
+} from '../lib/data';
+import { resolveAsset } from '../lib/assets';
+import { url } from '../lib/url';
+
+const site = getSiteData();
+const { categories, projects } = getProjectsData();
+const { artworks } = getArtworksData();
+
+const featuredProject = projects.find((p) => p.featured) ?? projects[0];
+const featuredPoster = resolveAsset(featuredProject?.posterImage, featuredProject?.slug);
+const avatarAsset = resolveAsset(site.intro.avatar);
+
+const categoryCounts = new Map<string, number>();
+categoryCounts.set('all', projects.length);
+for (const project of projects) {
+  categoryCounts.set(project.category, (categoryCounts.get(project.category) ?? 0) + 1);
+}
+
+const homeArtworks = artworks.filter((a) => a.featuredOnHome).slice(0, 3);
+---
+
+<Layout title={site.seo.defaultTitle} description={site.seo.defaultDescription} activeNav="home">
+  <!-- Clean Masthead with Rotated Stickers -->
+  <section class="relative border-b border-ink-charcoal bg-light-surface-container-low py-gutter-md md:py-gutter-lg px-gutter-md md:px-gutter-lg">
+    <div class="max-w-7xl mx-auto flex flex-col gap-gutter-sm md:gap-gutter-md">
+      <div class="flex flex-wrap items-baseline justify-between gap-gutter-md">
+        <h1 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-pop-ink leading-tight md:leading-none">
+          {site.brand.name}
+        </h1>
+        <span class="hidden lg:inline font-headline text-headline-lg uppercase text-light-on-surface leading-none">
+          {site.brand.tagline}
+        </span>
+      </div>
+
+      <!-- Rotated Die-Cut Stickers -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm md:gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-sm md:gap-gutter-md">
+          {site.mastheadStickers.map((sticker) => (
+            <span
+              class:list={[
+                'inline-flex items-center gap-gutter-xs px-gutter-sm md:px-gutter-md py-gutter-xs rounded-full text-ink-charcoal border border-ink-charcoal sticker-ring transition-transform duration-200 ease-sticker-pop hover:rotate-0 hover:scale-105 cursor-default',
+                STICKER_BG[sticker.color] ?? 'bg-sticker-yellow',
+                sticker.rotate,
+              ]}
+            >
+              <Icon name={sticker.icon} class="w-3.5 h-3.5 md:w-4 md:h-4" />
+              <span class="font-label text-label-sm uppercase">{sticker.label}</span>
+            </span>
+          ))}
+        </div>
+        <p class="font-headline text-title-lg md:text-headline-md text-light-on-surface pt-gutter-xs md:pt-0">
+          {site.brand.quote}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Spatial Floating Windows Stage + Right Filter Rail -->
+  <section class="max-w-7xl mx-auto px-gutter-lg py-gutter-xl">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <!-- Left/Center Windows Canvas (9 cols) -->
+      <div class="lg:col-span-9 relative">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- HERO MEDIA Window: Developer Intro & Avatar (5 cols) -->
+          <article
+            id="about"
+            class="ui-card md:col-span-5 h-full flex flex-col rounded-lg bg-light-surface-container-lowest border border-ink-charcoal shadow-ink overflow-hidden"
+          >
+            <header class="flex items-center justify-between px-gutter-md py-gutter-sm bg-sticker-yellow border-b border-ink-charcoal">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-light-primary border border-ink-charcoal"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-light-surface-container-lowest border border-ink-charcoal"></span>
+              </div>
+            </header>
+
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-md">
+              {avatarAsset ? (
+                <Image
+                  src={avatarAsset}
+                  alt={site.profile.fullName}
+                  widths={[320, 640]}
+                  sizes="(max-width: 768px) 100vw, 320px"
+                  class="w-full h-56 object-cover rounded-lg border border-ink-charcoal/15"
+                />
+              ) : (
+                <div class="w-full h-56 rounded-lg bg-light-surface-container flex flex-col items-center justify-center gap-gutter-xs text-center p-gutter-md">
+                  <Icon name="add_photo_alternate" class="w-7 h-7 text-light-on-surface-variant" />
+                  <span class="font-label text-label-md text-light-on-surface-variant">
+                    {site.intro.avatarPlaceholderTitle}
+                  </span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">
+                    {site.intro.avatarPlaceholderSubtitle}
+                  </span>
+                </div>
+              )}
+
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface text-balance">
+                  {site.intro.headlinePrefix}{' '}
+                  <span class="text-light-primary">{site.intro.headlineAccent}</span>{' '}
+                  {site.intro.headlineSuffix}
+                </h2>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs text-pretty">
+                  {site.intro.summary}
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+                <a
+                  href="#showcase"
+                  class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-ink-charcoal shadow-ink-sm transition-transform duration-100 ease-state-change hover:-translate-x-0.5 hover:-translate-y-0.5"
+                >
+                  <Icon name="play_arrow" class="w-4 h-4" />
+                  <span class="font-label text-label-md">Browse Games</span>
+                </a>
+                <a
+                  href={url('/profile')}
+                  class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-ink-charcoal shadow-ink-sm transition-transform duration-100 ease-state-change hover:-translate-x-0.5 hover:-translate-y-0.5"
+                >
+                  <Icon name="person" class="w-4 h-4" />
+                  <span class="font-label text-label-md">View Profile</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- FEATURED STAGE Window (7 cols) -->
+          {featuredProject && (
+            <article class="ui-card md:col-span-7 h-full flex flex-col rounded-lg bg-light-surface-container-lowest border border-ink-charcoal shadow-ink-lg overflow-hidden">
+              <header class="flex items-center justify-between px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary border-b border-ink-charcoal">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="w-2.5 h-2.5 rounded-full bg-sticker-yellow border border-ink-charcoal"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-surface-container-lowest border border-ink-charcoal"></span>
+                </div>
+                <span class="font-label text-label-sm uppercase tracking-wider opacity-90">Featured Build</span>
+              </header>
+
+              <a
+                href={url(`/projects/${featuredProject.slug}`)}
+                class="relative block bg-light-surface-container border-b border-ink-charcoal overflow-hidden group"
+              >
+                {featuredPoster ? (
+                  <Image
+                    src={featuredPoster}
+                    alt={featuredProject.posterAlt}
+                    widths={[640, 1024]}
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    loading="eager"
+                    fetchpriority="high"
+                    class="w-full h-72 object-cover block transition-transform duration-200 ease-state-change group-hover:scale-[1.02]"
+                  />
+                ) : (
+                  <div class="w-full h-72 flex flex-col items-center justify-center gap-gutter-xs text-center p-gutter-lg">
+                    <Icon name="videogame_asset" class="w-10 h-10 text-light-primary" />
+                    <span class="font-title text-title-md text-light-on-surface">
+                      {featuredProject.title} — Key Art / GIF Slot
+                    </span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">
+                      16:9 · Drop gameplay screenshot or cover art here
+                    </span>
+                  </div>
+                )}
+              </a>
+
+              <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+                <div>
+                  <h3 class="font-display text-display-lg-mobile md:text-headline-lg uppercase text-light-on-surface">
+                    <a
+                      href={url(`/projects/${featuredProject.slug}`)}
+                      class="hover:text-light-primary transition-colors duration-100"
+                    >
+                      {featuredProject.title}
+                    </a>
+                  </h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs max-w-prose text-pretty">
+                    {featuredProject.summary}
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+                  <a
+                    href={url(`/projects/${featuredProject.slug}`)}
+                    class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline"
+                  >
+                    <span>Inspect Project Details</span>
+                    <Icon name="arrow_forward" class="w-4 h-4" />
+                  </a>
+
+                  <a
+                    href={featuredProject.playUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-sticker-yellow text-ink-charcoal border border-ink-charcoal shadow-ink-sm transition-transform duration-100 ease-state-change hover:-translate-x-0.5 hover:-translate-y-0.5"
+                  >
+                    <Icon name="stadia_controller" class="w-4 h-4" />
+                    <span class="font-label text-label-md">Play in Browser</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          )}
+        </div>
+      </div>
+
+      <!-- Right Sidebar Rail: Genre Filter & Studio Telemetry (3 cols) -->
+      <aside class="lg:col-span-3 flex flex-col gap-gutter-md">
+        <div class="ui-card rounded-lg bg-light-surface-container-lowest border border-ink-charcoal shadow-ink overflow-hidden">
+          <header class="px-gutter-md py-gutter-sm bg-sticker-sky border-b border-ink-charcoal flex items-center justify-between">
+            <span class="font-label text-label-md text-ink-charcoal uppercase">FILTER CATALOG</span>
+            <Icon name="tune" class="w-4 h-4 text-ink-charcoal" />
+          </header>
+          <div class="p-gutter-md flex flex-col gap-gutter-sm" role="group" aria-label="Filter projects by category">
+            {categories.map((cat, idx) => {
+              const isDefault = idx === 0;
+              return (
+                <button
+                  type="button"
+                  data-filter={cat.id}
+                  aria-pressed={isDefault ? 'true' : 'false'}
+                  class:list={[
+                    'filter-btn w-full flex items-center justify-between px-gutter-md py-gutter-xs rounded-full border border-ink-charcoal shadow-ink-sm transition-colors duration-100 cursor-pointer',
+                    isDefault
+                      ? 'bg-light-primary text-light-on-primary'
+                      : 'bg-light-surface-container-lowest text-light-on-surface hover:bg-sticker-yellow',
+                  ]}
+                >
+                  <span class="font-label text-label-md">{cat.label}</span>
+                  <span class="font-label text-label-sm tabular-nums">
+                    {categoryCounts.get(cat.id) ?? 0}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <!-- Recruiter Quick Specs Card -->
+        <div class="ui-card rounded-lg bg-light-surface-container-lowest border border-ink-charcoal shadow-ink p-gutter-md flex flex-col gap-gutter-sm">
+          <h3 class="font-label text-label-md uppercase text-light-primary">Recruiter Snapshot</h3>
+          <dl class="flex flex-col gap-gutter-xs text-body-sm">
+            {site.recruiterSnapshot.map((row, idx) => (
+              <div
+                class:list={[
+                  'flex items-center justify-between py-gutter-xs',
+                  idx < site.recruiterSnapshot.length - 1 && 'border-b border-light-outline-variant',
+                ]}
+              >
+                <dt class="font-body text-light-on-surface-variant">{row.label}</dt>
+                <dd class="font-label text-light-on-surface tabular-nums">{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Playable Games & Creative Projects Grid -->
+  <section id="showcase" class="max-w-7xl mx-auto px-gutter-lg pb-section">
+    <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-lg pb-gutter-sm border-b border-ink-charcoal">
+      <div>
+        <h2 class="font-headline text-headline-lg text-light-on-surface">
+          Creative Projects &amp; <span class="text-light-primary">Playable Builds</span>
+        </h2>
+        <p class="font-body text-body-md text-light-on-surface-variant">
+          Play it in the browser or read about it!
+        </p>
+      </div>
+      <span
+        id="visible-count"
+        class="font-label text-label-md px-gutter-md py-gutter-xs rounded-full bg-sticker-mint text-ink-charcoal border border-ink-charcoal tabular-nums"
+      >
+        Showing {projects.length} of {projects.length} projects
+      </span>
+    </div>
+
+    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+      {projects.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+
+      <div
+        id="empty-filter-state"
+        hidden
+        class="ui-card md:col-span-2 rounded-lg bg-light-surface-container-lowest border border-ink-charcoal shadow-ink p-gutter-xl text-center flex flex-col items-center gap-gutter-sm"
+      >
+        <Icon name="inventory_2" class="w-9 h-9 text-light-on-surface-variant" />
+        <p class="font-title text-title-md text-light-on-surface">Nothing in this category yet</p>
+        <p class="font-body text-body-md text-light-on-surface-variant">
+          More projects and experiments will live here soon.
+        </p>
+        <button
+          type="button"
+          id="reset-filter-btn"
+          class="mt-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-ink-charcoal shadow-ink-sm font-label text-label-md cursor-pointer"
+        >
+          Show All Projects
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newest Artworks Showcase -->
+  <section id="artworks" class="max-w-7xl mx-auto px-gutter-lg pb-section">
+    <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-lg pb-gutter-sm border-b border-ink-charcoal">
+      <div>
+        <h2 class="font-headline text-headline-lg text-light-on-surface">
+          Newest <span class="text-light-primary">Artworks</span>
+        </h2>
+        <p class="font-body text-body-md text-light-on-surface-variant">
+          Recent illustrations and many more!
+        </p>
+      </div>
+      <a
+        href={url('/gallery')}
+        class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-sticker-yellow text-ink-charcoal border border-ink-charcoal shadow-ink-sm transition-transform duration-100 ease-state-change hover:-translate-x-0.5 hover:-translate-y-0.5"
+      >
+        <span class="font-label text-label-md">View All Artworks</span>
+        <Icon name="arrow_forward" class="w-4 h-4" />
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-start">
+      {homeArtworks.map((art, index) => {
+        const asset = resolveAsset(art.image);
+        return (
+          <a
+            href={url('/gallery')}
+            class="group flex flex-col gap-gutter-xs transition-transform duration-100 hover:-translate-y-0.5"
+          >
+            {asset ? (
+              <Image
+                src={asset}
+                alt={art.alt}
+                widths={[400, 720]}
+                sizes="(max-width: 768px) 100vw, 33vw"
+                class="w-full aspect-[5/4] object-cover block rounded-lg border border-ink-charcoal/15"
+              />
+            ) : (
+              <div class="w-full rounded-lg bg-light-surface-container aspect-[5/4] flex flex-col items-center justify-center gap-gutter-xs text-center p-gutter-md">
+                <Icon name="add_photo_alternate" class="w-7 h-7 text-light-on-surface-variant" />
+                <span class="font-label text-label-md text-light-on-surface-variant">
+                  Artwork Slot {String(index + 1).padStart(2, '0')}
+                </span>
+              </div>
+            )}
+            <span class="font-title text-title-md text-light-on-surface px-gutter-xs group-hover:text-light-primary transition-colors duration-100">
+              {art.title}
+            </span>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience" class="max-w-7xl mx-auto px-gutter-lg pb-section">
+    <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-lg pb-gutter-sm border-b border-ink-charcoal">
+      <div>
+        <h2 class="font-headline text-headline-lg text-light-on-surface">
+          Studio <span class="text-light-primary">Experience</span>
+        </h2>
+        <p class="font-body text-body-md text-light-on-surface-variant">
+          {site.experience.subtitle}
+        </p>
+      </div>
+      <span class="font-label text-label-md px-gutter-md py-gutter-xs rounded-full bg-sticker-yellow text-ink-charcoal border border-ink-charcoal">
+        {site.experience.badge}
+      </span>
+    </div>
+
+    <div class="flex flex-col gap-gutter-lg">
+      {site.experience.items.map((exp) => (
+        <article class="ui-card rounded-lg bg-light-surface-container-lowest border border-ink-charcoal shadow-ink p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-start justify-between gap-gutter-sm">
+            <div>
+              <h3 class="font-title text-title-lg text-light-on-surface">{exp.role}</h3>
+              <p class="font-title text-title-md text-light-primary">{exp.studio}</p>
+            </div>
+            <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-sticker-mint text-ink-charcoal border border-ink-charcoal">
+              {exp.status}
+            </span>
+          </header>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
+            {exp.description}
+          </p>
+          <footer class="flex flex-wrap items-center gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+            {exp.tags.map((tag) => (
+              <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-ink-charcoal">
+                {tag}
+              </span>
+            ))}
+          </footer>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <ContactCTA />
+</Layout>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const cards = document.querySelectorAll<HTMLElement>('.project-card');
+  const countLabel = document.getElementById('visible-count');
+  const emptyState = document.getElementById('empty-filter-state');
+  const resetFilterBtn = document.getElementById('reset-filter-btn');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const category = btn.getAttribute('data-filter');
+
+      filterBtns.forEach((b) => {
+        const isSelected = b === btn;
+        b.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        b.classList.toggle('bg-light-primary', isSelected);
+        b.classList.toggle('text-light-on-primary', isSelected);
+        b.classList.toggle('bg-light-surface-container-lowest', !isSelected);
+        b.classList.toggle('text-light-on-surface', !isSelected);
+        b.classList.toggle('hover:bg-sticker-yellow', !isSelected);
+      });
+
+      let visible = 0;
+      cards.forEach((card) => {
+        const match = category === 'all' || card.getAttribute('data-category') === category;
+        card.hidden = !match;
+        if (match) visible += 1;
+      });
+
+      if (emptyState) {
+        emptyState.hidden = visible > 0;
+      }
+      if (countLabel) {
+        countLabel.textContent = `Showing ${visible} of ${cards.length} projects`;
+      }
+    });
+  });
+
+  resetFilterBtn?.addEventListener('click', () => {
+    const allBtn = document.querySelector<HTMLButtonElement>('.filter-btn[data-filter="all"]');
+    allBtn?.click();
+  });
+</script>

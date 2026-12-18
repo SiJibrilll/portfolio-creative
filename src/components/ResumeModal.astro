@@ -1,0 +1,77 @@
+---
+import Icon from './Icon.astro';
+import { getSiteData } from '../lib/data';
+
+const site = getSiteData();
+---
+
+<dialog
+  id="resume-dialog"
+  aria-labelledby="resume-dialog-title"
+  class="w-[calc(100%-2rem)] max-w-md rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-ink-charcoal shadow-ink-lg p-0"
+>
+  <header class="flex items-start justify-between gap-gutter-md px-gutter-lg py-gutter-md bg-sticker-mint border-b border-ink-charcoal">
+    <div>
+      <h2 id="resume-dialog-title" class="font-title text-title-lg text-ink-charcoal">
+        {site.resumeModal.title}
+      </h2>
+      <p class="font-body text-body-sm text-ink-charcoal">
+        {site.resumeModal.subtitle}
+      </p>
+    </div>
+    <button
+      type="button"
+      id="close-resume-dialog"
+      aria-label="Close dialog"
+      class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-lowest border border-ink-charcoal hover:bg-light-surface-container cursor-pointer"
+    >
+      <Icon name="close" class="w-4 h-4" />
+    </button>
+  </header>
+
+  <div class="p-gutter-lg flex flex-col gap-gutter-md">
+    <p class="font-body text-body-md text-light-on-surface">
+      {site.resumeModal.summary}
+    </p>
+    <div class="rounded-lg bg-light-surface-container-low border border-ink-charcoal p-gutter-md flex flex-col gap-gutter-xs">
+      {site.resumeModal.details.map((line) => (
+        <span class="font-label text-label-md text-light-on-surface">{line}</span>
+      ))}
+    </div>
+  </div>
+
+  <footer class="flex items-center justify-between gap-gutter-sm px-gutter-lg py-gutter-md bg-light-surface-container-low border-t border-light-outline-variant">
+    <a
+      href={`mailto:${site.profile.email}`}
+      class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline"
+    >
+      <Icon name="mail" class="w-4 h-4" />
+      <span>{site.profile.email}</span>
+    </a>
+    <button
+      type="button"
+      id="done-resume-dialog"
+      class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-ink-charcoal shadow-ink-sm cursor-pointer"
+    >
+      <span class="font-label text-label-lg">Done</span>
+    </button>
+  </footer>
+</dialog>
+
+<script>
+  const resumeDialog = document.getElementById('resume-dialog') as HTMLDialogElement | null;
+  const closeBtn = document.getElementById('close-resume-dialog');
+  const doneBtn = document.getElementById('done-resume-dialog');
+
+  document.querySelectorAll('[data-open-resume]').forEach((btn) => {
+    btn.addEventListener('click', () => resumeDialog?.showModal());
+  });
+  closeBtn?.addEventListener('click', () => resumeDialog?.close());
+  doneBtn?.addEventListener('click', () => resumeDialog?.close());
+
+  resumeDialog?.addEventListener('click', (event) => {
+    if (event.target === resumeDialog) {
+      resumeDialog.close();
+    }
+  });
+</script>

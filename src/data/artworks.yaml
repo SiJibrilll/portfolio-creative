@@ -1,0 +1,477 @@
+# Order in this file = display order on the Gallery masonry board (top-left to bottom-right).
+# Put newest artworks at the top of the list.
+# Drop image files into src/assets/artworks/ and set `image` to the filename.
+# `aspect` uses CSS aspect-ratio format ("width / height") matching the image's actual dimensions.
+
+headline: "My gallery"
+subtitle: "From late night idea spikes to passionate projects, i prefer my slop human made."
+
+artworks:
+  - id: "untitled-195"
+    title: "Solis Carnifex"
+    category: "illustration"
+    featuredOnHome: true
+    image: "Untitled195 (1).png"
+    alt: "Untitled 195 artwork"
+    aspect: "2894 / 4093"
+    placeholderLabel: "2894 × 4093"
+
+  - id: "fana-new"
+    title: "Fana's new design"
+    category: "illustration"
+    featuredOnHome: true
+    image: "FanaNew.jpeg"
+    alt: "Untitled 195 artwork"
+    aspect: "2894 / 4093"
+    placeholderLabel: "2894 × 4093"
+
+  - id: "shin-new"
+    title: "Shin's new design"
+    category: "illustration"
+    featuredOnHome: false
+    image: "ShinNew.jpeg"
+    alt: "Untitled 195 artwork"
+    aspect: "2894 / 4093"
+    placeholderLabel: "2894 × 4093"
+
+  - id: "untitled-174"
+    title: "Birthday Gift Card Illustration"
+    category: "illustration"
+    featuredOnHome: false
+    image: "Untitled174 (2).png"
+    alt: "Untitled 174 artwork"
+    aspect: "2894 / 4093"
+    placeholderLabel: "2894 × 4093"
+  
+  - id: "oh-my-apple-pie-ed"
+    title: "Oh My Apple Pie Ending Illustration"
+    category: "illustration"
+    featuredOnHome: false
+    image: "Oh My Apple Pie ED (3).png"
+    alt: "Oh My Apple Pie ED artwork"
+    aspect: "2894 / 4093"
+    placeholderLabel: "2894 × 4093"
+
+  - id: "zarya-concept-art"
+    title: "Zarya Concept Art"
+    category: "illustration"
+    featuredOnHome: false
+    image: "Zarya concept art (4).png"
+    alt: "Zarya Concept Art"
+    aspect: "4093 / 2894"
+    placeholderLabel: "4093 × 2894"
+
+  - id: "untitled-163"
+    title: "Justinianne character concept"
+    category: "illustration"
+    featuredOnHome: false
+    image: "Untitled163 (1).png"
+    alt: "Untitled 163 artwork"
+    aspect: "4093 / 2894"
+    placeholderLabel: "4093 × 2894"
+
+  - id: "untitled-151"
+    title: "Shin concept art"
+    category: "illustration"
+    featuredOnHome: false
+    image: "Untitled151.png"
+    alt: "Untitled 151 artwork"
+    aspect: "2894 / 4093"
+    placeholderLabel: "2894 × 4093"
+
+  - id: "untitled-150"
+    title: "Zarya redesign attempt"
+    category: "illustration"
+    featuredOnHome: false
+    image: "Untitled150.png"
+    alt: "Untitled 150 artwork"
+    aspect: "2894 / 4093"
+    placeholderLabel: "2894 × 4093"
+
+  - id: "untitled-139"
+    title: "Neverland Days second episode cover art"
+    category: "illustration"
+    featuredOnHome: false
+    image: "Untitled139 (1).png"
+    alt: "Untitled 139 artwork"
+    aspect: "2894 / 4093"
+    placeholderLabel: "2894 × 4093"
+
+  - id: "untitled-132"
+    title: "Neverland Days map concept"
+    category: "illustration"
+    featuredOnHome: false
+    image: "Untitled132.png"
+    alt: "Untitled 132 artwork"
+    aspect: "4093 / 2894"
+    placeholderLabel: "4093 × 2894"
+
+  - id: "untitled-115"
+    title: "Neverland Days first episode cover art"
+    category: "illustration"
+    featuredOnHome: false
+    image: "Untitled115 (6).png"
+    alt: "Untitled 115 artwork"
+    aspect: "2894 / 4093"
+    placeholderLabel: "2894 × 4093"
+
+  - id: "untitled-130"
+    title: 'The "Commodore" character concept'
+    category: "illustration"
+    featuredOnHome: false
+    image: "Untitled130 (3).png"
+    alt: "Untitled 130 artwork"
+    aspect: "4093 / 2894"
+    placeholderLabel: "4093 × 2894"
+
+  - id: "untitled-108"
+    title: "Shin illustration"
+    category: "illustration"
+    featuredOnHome: false
+    image: "Untitled108.png"
+    alt: "Untitled 108 artwork"
+    aspect: "2894 / 4093"
+    placeholderLabel: "2894 × 4093"
+
+  - id: "untitled-95"
+    title: "A day in the woods"
+    category: "illustration"
+    featuredOnHome: false
+    image: "Untitled95 (4).png"
+    alt: "Untitled 95 artwork"
+    aspect: "4093 / 2894"
+    placeholderLabel: "4093 × 2894"
+
+  - id: "untitled-93"
+    title: "Atilla the Hun"
+    category: "illustration"
+    featuredOnHome: false
+    image: "Untitled93 (1).png"
+    alt: "Untitled 93 artwork"
+    aspect: "2894 / 4093"
+    placeholderLabel: "2894 × 4093"
+
+  - id: "untitled-92"
+    title: "Varka character illustration"
+    category: "illustration"
+    featuredOnHome: false
+    image: "Untitled92 (6).png"
+    alt: "Untitled 92 artwork"
+    aspect: "2894 / 4093"
+    placeholderLabel: "2894 × 4093"
+
+  - id: "untitled-91"
+    title: "Shin character illustration"
+    category: "illustration"
+    featuredOnHome: false
+    image: "Untitled91 (7).png"
+    alt: "Untitled 91 artwork"
+    aspect: "2894 / 4093"
+    placeholderLabel: "2894 × 4093"
+
+  - id: "untitled-87"
+    title: "Sardine character concept"
+    category: "illustration"
+    featuredOnHome: false
+    image: "Untitled87.png"
+    alt: "Untitled 87 artwork"
+    aspect: "620 / 877"
+    placeholderLabel: "2480 × 3508"
+
+  - id: "untitled-86"
+    title: "Nomadic soldier concept"
+    category: "illustration"
+    featuredOnHome: false
+    image: "Untitled86.png"
+    alt: "Untitled 86 artwork"
+    aspect: "620 / 877"
+    placeholderLabel: "2480 × 3508"
+
+  - id: "untitled-75"
+    title: "Afternoon patrol"
+    category: "illustration"
+    featuredOnHome: false
+    image: "Untitled75 (3).png"
+    alt: "Untitled 75 artwork"
+    aspect: "620 / 877"
+    placeholderLabel: "2480 × 3508"
+
+  - id: "untitled-74"
+    title: "Sunday under the sun"
+    category: "illustration"
+    featuredOnHome: false
+    image: "Untitled74 (2).png"
+    alt: "Untitled 74 artwork"
+    aspect: "877 / 620"
+    placeholderLabel: "3508 × 2480"
+
+  - id: "untitled-66"
+    title: "Fana's old design"
+    category: "illustration"
+    featuredOnHome: false
+    image: "Untitled66 (6).png"
+    alt: "Untitled 66 artwork"
+    aspect: "877 / 620"
+    placeholderLabel: "3508 × 2480"
+
+  - id: "untitled-53"
+    title: "Town sketch"
+    category: "illustration"
+    featuredOnHome: false
+    image: "Untitled53 (1).png"
+    alt: "Untitled 53 artwork"
+    aspect: "620 / 877"
+    placeholderLabel: "2480 × 3508"
+
+  - id: "untitled-52"
+    title: "Town light sketch"
+    category: "illustration"
+    featuredOnHome: false
+    image: "Untitled52.png"
+    alt: "Untitled 52 artwork"
+    aspect: "620 / 877"
+    placeholderLabel: "2480 × 3508"
+
+  - id: "untitled-12"
+    title: "Shin early design"
+    category: "illustration"
+    featuredOnHome: false
+    image: "Untitled12 (4).png"
+    alt: "Untitled 12 artwork"
+    aspect: "877 / 620"
+    placeholderLabel: "1754 × 1240"
+
+  - id: "untitled-8"
+    title: "Varka early design"
+    category: "illustration"
+    featuredOnHome: false
+    image: "Untitled8 (3).png"
+    alt: "Untitled 8 artwork"
+    aspect: "877 / 620"
+    placeholderLabel: "1754 × 1240"
+
+  - id: "untitled-7"
+    title: "Zarya early design"
+    category: "illustration"
+    featuredOnHome: false
+    image: "Untitled7 (4).png"
+    alt: "Untitled 7 artwork"
+    aspect: "877 / 620"
+    placeholderLabel: "1754 × 1240"
+
+  - id: "untitled-6"
+    title: "Fana early design"
+    category: "illustration"
+    featuredOnHome: false
+    image: "Untitled6 (4).png"
+    alt: "Untitled 6 artwork"
+    aspect: "877 / 620"
+    placeholderLabel: "1754 × 1240"
+
+  - id: "untitled-4"
+    title: "Little comic"
+    category: "illustration"
+    featuredOnHome: false
+    image: "Untitled4 (3).png"
+    alt: "Untitled 4 artwork"
+    aspect: "877 / 620"
+    placeholderLabel: "1754 × 1240"
+
+  # 3D Artworks
+  - id: "sam-gun-pose"
+    title: "Sam Gun Pose"
+    category: "3d"
+    featuredOnHome: false
+    image: "Sam Gun pose.png"
+    alt: "Sam Gun Pose artwork"
+    aspect: "16 / 9"
+    placeholderLabel: "1920 × 1080"
+
+  - id: "anton-on-jeep"
+    title: "Anton on Jeep"
+    category: "3d"
+    featuredOnHome: false
+    image: "anton on jeep.png"
+    alt: "Anton on Jeep artwork"
+    aspect: "16 / 9"
+    placeholderLabel: "1920 × 1080"
+
+  - id: "baizhu"
+    title: "Baizhu"
+    category: "3d"
+    featuredOnHome: false
+    image: "baizhu.png"
+    alt: "Baizhu artwork"
+    aspect: "9 / 16"
+    placeholderLabel: "1080 × 1920"
+
+  - id: "baizhu-banner"
+    title: "Baizhu Banner"
+    category: "3d"
+    featuredOnHome: false
+    image: "baizhuBanner.png"
+    alt: "Baizhu Banner artwork"
+    aspect: "9 / 16"
+    placeholderLabel: "1080 × 1920"
+
+  - id: "bnw-soldier"
+    title: "BnW Soldier"
+    category: "3d"
+    featuredOnHome: false
+    image: "bnw soldier.png"
+    alt: "BnW Soldier artwork"
+    aspect: "16 / 9"
+    placeholderLabel: "1920 × 1080"
+
+  - id: "camila-turret"
+    title: "Camila Turret"
+    category: "3d"
+    featuredOnHome: false
+    image: "camila turret.png"
+    alt: "Camila Turret artwork"
+    aspect: "16 / 9"
+    placeholderLabel: "1920 × 1080"
+
+  - id: "camilla"
+    title: "Camilla"
+    category: "3d"
+    featuredOnHome: false
+    image: "camilla.png"
+    alt: "Camilla artwork"
+    aspect: "16 / 9"
+    placeholderLabel: "1920 × 1080"
+
+  - id: "chainsawman"
+    title: "Chainsawman"
+    category: "3d"
+    featuredOnHome: false
+    image: "chainsawman.png"
+    alt: "Chainsawman artwork"
+    aspect: "1 / 1"
+    placeholderLabel: "1080 × 1080"
+
+  - id: "charlie-fight"
+    title: "Charlie Fight"
+    category: "3d"
+    featuredOnHome: false
+    image: "charlie fight.png"
+    alt: "Charlie Fight artwork"
+    aspect: "16 / 9"
+    placeholderLabel: "1920 × 1080"
+
+  - id: "charlie-smirk"
+    title: "Charlie Smirk"
+    category: "3d"
+    featuredOnHome: false
+    image: "charlie smirk.png"
+    alt: "Charlie Smirk artwork"
+    aspect: "16 / 9"
+    placeholderLabel: "1920 × 1080"
+
+  - id: "choke"
+    title: "Choke"
+    category: "3d"
+    featuredOnHome: false
+    image: "choke.png"
+    alt: "Choke artwork"
+    aspect: "16 / 9"
+    placeholderLabel: "1920 × 1080"
+
+  - id: "csm-cross-red-bg"
+    title: "CSM Cross Red BG"
+    category: "3d"
+    featuredOnHome: false
+    image: "csmCrossRedBG.png"
+    alt: "CSM Cross Red BG artwork"
+    aspect: "1 / 1"
+    placeholderLabel: "1080 × 1080"
+
+  - id: "denji-3"
+    title: "Denji blep"
+    category: "3d"
+    featuredOnHome: false
+    image: "denji3.png"
+    alt: "Denji 3 artwork"
+    aspect: "1 / 1"
+    placeholderLabel: "1080 × 1080"
+
+  - id: "orcs"
+    title: "Orcs"
+    category: "3d"
+    featuredOnHome: false
+    image: "orcs.png"
+    alt: "Orcs artwork"
+    aspect: "157 / 60"
+    placeholderLabel: "2826 × 1080"
+
+  - id: "pompom-broom"
+    title: "Pompom Broom"
+    category: "3d"
+    featuredOnHome: false
+    image: "pompomBroom.png"
+    alt: "Pompom Broom artwork"
+    aspect: "1 / 1"
+    placeholderLabel: "1080 × 1080"
+
+  - id: "pompom-halo"
+    title: "Pompom Halo"
+    category: "3d"
+    featuredOnHome: false
+    image: "pompomHalo.png"
+    alt: "Pompom Halo artwork"
+    aspect: "1 / 1"
+    placeholderLabel: "1080 × 1080"
+
+  - id: "sam-cute"
+    title: "Sam render"
+    category: "3d"
+    featuredOnHome: true
+    image: "sam cute.png"
+    alt: "Sam Cute artwork"
+    aspect: "16 / 9"
+    placeholderLabel: "1920 × 1080"
+
+  - id: "sam-shoot"
+    title: "Sam Shoot"
+    category: "3d"
+    featuredOnHome: false
+    image: "sam shoot.png"
+    alt: "Sam Shoot artwork"
+    aspect: "16 / 9"
+    placeholderLabel: "1920 × 1080"
+
+  - id: "sharpy"
+    title: "Sharpy"
+    category: "3d"
+    featuredOnHome: false
+    image: "sharpy.png"
+    alt: "Sharpy artwork"
+    aspect: "1 / 1"
+    placeholderLabel: "1080 × 1080"
+
+  - id: "sharpy-figure"
+    title: "Sharpy Figure"
+    category: "3d"
+    featuredOnHome: false
+    image: "sharpyFigure.png"
+    alt: "Sharpy Figure artwork"
+    aspect: "1 / 1"
+    placeholderLabel: "1080 × 1080"
+
+  - id: "stepan-full-close"
+    title: "Stepan Full Close"
+    category: "3d"
+    featuredOnHome: false
+    image: "stepan ful closel.png"
+    alt: "Stepan Full Close artwork"
+    aspect: "16 / 9"
+    placeholderLabel: "1920 × 1080"
+
+  - id: "stepan"
+    title: "Stepan"
+    category: "3d"
+    featuredOnHome: false
+    image: "stepan.png"
+    alt: "Stepan artwork"
+    aspect: "16 / 9"
+    placeholderLabel: "1920 × 1080"

@@ -1,0 +1,98 @@
+brand:
+  name: JIBRILIAN WULSA ARISWANTO
+  roleBadge: "GAME DESIGNER @ KEDATHON WORKS"
+  tagline: "creating WORLDS"
+  quote: "Fantastic adventures comes from believable lore."
+
+seo:
+  siteName: "Jibrilian — Game Designer Portfolio"
+  defaultTitle: "Jibrilian — Game Designer Portfolio"
+  defaultDescription: "Game Designer at Kedathon Works. Creating weird, grounded, memorable worlds, playable builds, and original artwork."
+
+mastheadStickers:
+  - label: "3 Playable Builds"
+    icon: bolt
+    color: yellow
+    rotate: "-rotate-2"
+  - label: "Godot · Blender · Ibis Paint"
+    icon: deployed_code
+    color: sky
+    rotate: "rotate-1"
+
+intro:
+  headlinePrefix: "Hi, I'm Jibril - I create"
+  headlineAccent: "weird, grounded, memorable"
+  headlineSuffix: "worlds."
+  summary: "Currently a Game Designer at Kedathon Works. Focused on creating worlds that pulls you in, adventures that you'll remember, and characters that you'll miss."
+  avatar: "profile.jpeg"
+  avatarPlaceholderTitle: "Avatar / Portrait Slot"
+  avatarPlaceholderSubtitle: "1:1 · Drop photo or art here"
+
+recruiterSnapshot:
+  - label: "Engines"
+    value: "Godot 4, Blender, CT.JS"
+  - label: "Languages"
+    value: "GDScript, JavaScript"
+  - label: "Shipped Jams"
+    value: "3 playable builds"
+
+profile:
+  fullName: "Jibrilian Wulsa Ariswanto"
+  roleTitle: "Game Designer at Kedathon Works"
+  bio: "A world builder at heart. I believe video games are a medium of literacy and should be treated and made as such. Stories and characters are the foundation for games to invoke something in your heart, for it to be remembered for years to come."
+  email: "jibrilianwa@gmail.com"
+  phone: "+6285163725093"
+  whatsappUrl: "https://wa.me/6285163725093"
+  location: "Yogyakarta, Indonesia"
+  studioRole: "Game Designer · Kedathon Works"
+  itchUrl: "https://kedathon-works.itch.io/"
+  socials:
+    - name: "LinkedIn"
+      handle: "linkedin.com/in/jibrilianwulsa"
+      url: "https://www.linkedin.com/in/jibrilianwulsa/"
+      icon: work_outline
+    - name: "itch.io"
+      handle: "kedathon-works.itch.io"
+      url: "https://kedathon-works.itch.io/"
+      icon: stadia_controller
+    - name: "GitHub"
+      handle: "github.com/SiJibrilll"
+      url: "https://github.com/SiJibrilll"
+      icon: code
+  skills:
+    - "Godot 4"
+    - "Blender"
+    - "Ibis Paint"
+    - "Systems & Combat Design"
+
+resumeModal:
+  title: "Hambalang — Resume & Contact"
+  subtitle: "Game Designer at Kedathon Works"
+  summary: "Currently working as a Game Designer at Kedathon Works. Open to connecting with studios, collaborators, and fellow developers."
+  details:
+    - "Studio: Kedathon Works (Game Designer)"
+    - "Location: Yogyakarta, Indonesia"
+    - "Engines & Tools: Godot 4, Blender, CT.JS, Ibis Paint"
+    - "Languages: GDScript, JavaScript"
+    - "Specialties: Systems & Combat Design, Worldbuilding"
+    - "itch.io: kedathon-works.itch.io"
+    - "GitHub: github.com/SiJibrilll"
+    - "LinkedIn: linkedin.com/in/jibrilianwulsa"
+    - "Phone / WhatsApp: +6285163725093"
+
+experience:
+  badge: "GAME DESIGN & SYSTEMS"
+  subtitle: "Where I ship systems, prototype mechanics, and collaborate with teams."
+  items:
+    - role: "Game Designer"
+      studio: "Kedathon Works"
+      status: "CURRENT"
+      description: "Currently working at Kedathon Works as a Game Designer—crafting core gameplay loops, combat pacing, and player-facing systems across studio projects and collaborative game jams including Sinclair's Inferno, See You On The Next Rift, and My First RPG."
+      tags:
+        - "Systems Design"
+        - "Combat & Balancing"
+        - "Game Jams"
+
+contactCta:
+  title: "Interested in working together?"
+  subtitle: "Reach out directly for game design roles, collaborations, or studio inquiries."

@@ -1,0 +1,147 @@
+---
+import Icon from './Icon.astro';
+import { getSiteData } from '../lib/data';
+import { url } from '../lib/url';
+
+interface Props {
+  active?: 'home' | 'projects' | 'gallery' | 'profile';
+}
+
+const { active = 'home' } = Astro.props;
+const site = getSiteData();
+
+const navLinkClass = (isActive: boolean) =>
+  isActive
+    ? 'font-label text-label-lg text-light-primary transition-colors duration-100'
+    : 'font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-100';
+
+const mobileLinkClass = (isActive: boolean) =>
+  isActive
+    ? 'flex items-center justify-between px-gutter-md py-gutter-sm rounded-lg bg-light-primary text-light-on-primary border border-ink-charcoal font-label text-label-lg'
+    : 'flex items-center justify-between px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-ink-charcoal/20 hover:bg-sticker-yellow font-label text-label-lg transition-colors duration-100';
+---
+
+<header class="sticky top-0 z-40 bg-light-surface border-b border-ink-charcoal px-gutter-md md:px-gutter-lg py-gutter-sm">
+  <div class="max-w-7xl mx-auto flex items-center justify-between gap-gutter-sm md:gap-gutter-md">
+    <div class="flex items-center gap-gutter-md min-w-0">
+      <a href={url('/#top')} class="inline-flex items-center gap-gutter-sm group min-w-0">
+        <span class="w-7 h-7 shrink-0 rounded-full bg-light-primary text-light-on-primary border border-ink-charcoal inline-flex items-center justify-center shadow-ink-sm">
+          <Icon name="stadia_controller" class="w-4 h-4" />
+        </span>
+        <span class="font-display text-title-md sm:text-headline-sm uppercase tracking-wide text-light-on-surface truncate">
+          {site.brand.name}
+        </span>
+      </a>
+      <span class="hidden xl:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-sticker-mint text-ink-charcoal border border-ink-charcoal font-label text-label-sm shrink-0">
+        <Icon name="work" class="w-3.5 h-3.5" />
+        <span>{site.brand.roleBadge}</span>
+      </span>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg shrink-0">
+      <a href={url('/#showcase')} class={navLinkClass(active === 'projects')}>Projects</a>
+      <a href={url('/gallery')} class={navLinkClass(active === 'gallery')}>Gallery</a>
+      <a href={url('/#experience')} class={navLinkClass(false)}>Experience</a>
+      <a href={url('/profile')} class={navLinkClass(active === 'profile')}>About</a>
+      <a
+        href={site.profile.itchUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class={navLinkClass(false)}
+      >
+        itch.io
+      </a>
+      <button
+        type="button"
+        data-open-resume
+        class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-primary shadow-pop transition-transform duration-100 ease-state-change hover:-translate-x-0.5 hover:-translate-y-0.5 cursor-pointer"
+      >
+        <Icon name="description" class="w-4 h-4" />
+        <span class="font-label text-label-md">Resume &amp; Contact</span>
+      </button>
+    </nav>
+
+    <!-- Mobile Actions (Single compact row) -->
+    <div class="flex md:hidden items-center gap-gutter-sm shrink-0">
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Toggle navigation menu"
+        class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-ink-charcoal shadow-ink-sm active:translate-y-0.5 cursor-pointer"
+      >
+        <span id="mobile-menu-icon-open"><Icon name="menu" class="w-5 h-5" /></span>
+        <span id="mobile-menu-icon-close" hidden><Icon name="close" class="w-5 h-5" /></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Drawer -->
+  <nav
+    id="mobile-nav-drawer"
+    aria-label="Mobile navigation"
+    hidden
+    class="md:hidden max-w-7xl mx-auto mt-gutter-sm pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-sm pb-gutter-xs"
+  >
+    <div class="grid grid-cols-2 gap-gutter-sm">
+      <a href={url('/#showcase')} class:list={['mobile-nav-link', mobileLinkClass(active === 'projects')]}>
+        <span>Projects</span>
+      </a>
+      <a href={url('/gallery')} class:list={['mobile-nav-link', mobileLinkClass(active === 'gallery')]}>
+        <span>Gallery</span>
+      </a>
+      <a href={url('/#experience')} class:list={['mobile-nav-link', mobileLinkClass(false)]}>
+        <span>Experience</span>
+      </a>
+      <a href={url('/profile')} class:list={['mobile-nav-link', mobileLinkClass(active === 'profile')]}>
+        <span>About</span>
+      </a>
+    </div>
+
+    <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+      <button
+        type="button"
+        data-open-resume
+        class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary border border-ink-charcoal shadow-ink-sm font-label text-label-md cursor-pointer"
+      >
+        <Icon name="description" class="w-4 h-4" />
+        <span>Resume &amp; Contact</span>
+      </button>
+      <a
+        href={site.profile.itchUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-sticker-yellow text-ink-charcoal border border-ink-charcoal shadow-ink-sm font-label text-label-md"
+      >
+        <span>itch.io</span>
+        <Icon name="open_in_new" class="w-3.5 h-3.5" />
+      </a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const iconOpen = document.getElementById('mobile-menu-icon-open');
+  const iconClose = document.getElementById('mobile-menu-icon-close');
+
+  function setMenuOpen(isOpen: boolean) {
+    if (!menuBtn || !drawer) return;
+    drawer.hidden = !isOpen;
+    menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    if (iconOpen) iconOpen.hidden = isOpen;
+    if (iconClose) iconClose.hidden = !isOpen;
+  }
+
+  menuBtn?.addEventListener('click', () => {
+    const isCurrentlyOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!isCurrentlyOpen);
+  });
+
+  drawer?.querySelectorAll('a, button').forEach((el) => {
+    el.addEventListener('click', () => setMenuOpen(false));
+  });
+</script>

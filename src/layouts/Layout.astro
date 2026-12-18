@@ -1,0 +1,42 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import ResumeModal from '../components/ResumeModal.astro';
+import { getSiteData } from '../lib/data';
+
+interface Props {
+  title?: string;
+  description?: string;
+  activeNav?: 'home' | 'projects' | 'gallery' | 'profile';
+}
+
+const site = getSiteData();
+const {
+  title = site.seo.defaultTitle,
+  description = site.seo.defaultDescription,
+  activeNav = 'home',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-sticker-yellow selection:text-ink-charcoal">
+    <div class="min-h-screen flex flex-col justify-between overflow-x-hidden">
+      <Header active={activeNav} />
+      <main id="top" class="flex-1">
+        <slot />
+      </main>
+    </div>
+    <ResumeModal />
+  </body>
+</html>

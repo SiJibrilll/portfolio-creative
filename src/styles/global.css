@@ -1,0 +1,192 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+
+@theme {
+  /* Palette — Kedathon Works: Welcoming Blue */
+  --color-pop-ink: #1466B8;
+  --color-sticker-yellow: #FFE566;
+  --color-sticker-mint: #A7F3D0;
+  --color-sticker-sky: #8CCDFF;
+  --color-sticker-lilac: #E0C3FC;
+  --color-sticker-peach: #FFB4A6;
+  --color-ink-charcoal: #151B26;
+  --color-success: #15803D;
+  --color-on-success: #FFFFFF;
+  --color-warning: #B45309;
+  --color-on-warning: #FFFFFF;
+
+  --color-light-primary: #004E92;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #1466B8;
+  --color-light-on-primary-container: #D7E4FF;
+  --color-light-secondary: #256488;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #9DD6FE;
+  --color-light-on-secondary-container: #1C5D81;
+  --color-light-tertiary: #783F00;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #9B5300;
+  --color-light-on-tertiary-container: #FFDEC7;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD5;
+  --color-light-on-error-container: #930009;
+  --color-light-background: #F9F9FF;
+  --color-light-on-background: #191C21;
+  --color-light-surface: #F9F9FF;
+  --color-light-surface-dim: #D8DAE1;
+  --color-light-surface-bright: #F9F9FF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F2F3FB;
+  --color-light-surface-container: #ECEDF5;
+  --color-light-surface-container-high: #E7E8EF;
+  --color-light-surface-container-highest: #E1E2EA;
+  --color-light-on-surface: #191C21;
+  --color-light-surface-variant: #DDE2F0;
+  --color-light-on-surface-variant: #414751;
+  --color-light-outline: #727783;
+  --color-light-outline-variant: #C1C6D3;
+
+  /* Spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+
+  /* Typography */
+  --font-display: "Geist Variable", "Geist", system-ui, sans-serif;
+  --font-headline: "Geist Variable", "Geist", system-ui, sans-serif;
+  --font-title: "Geist Variable", "Geist", system-ui, sans-serif;
+  --font-body: "Geist Variable", "Geist", system-ui, sans-serif;
+  --font-label: "Geist Variable", "Geist", system-ui, sans-serif;
+
+  --text-display-xl: 88px;
+  --text-display-xl--line-height: 88px;
+  --text-display-xl--letter-spacing: -2.5px;
+  --text-display-xl--font-weight: 900;
+
+  --text-display-xl-mobile: 32px;
+  --text-display-xl-mobile--line-height: 36px;
+  --text-display-xl-mobile--letter-spacing: -0.75px;
+  --text-display-xl-mobile--font-weight: 900;
+
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 52px;
+  --text-display-lg--letter-spacing: -1.5px;
+  --text-display-lg--font-weight: 800;
+
+  --text-display-lg-mobile: 30px;
+  --text-display-lg-mobile--line-height: 34px;
+  --text-display-lg-mobile--letter-spacing: -0.75px;
+  --text-display-lg-mobile--font-weight: 800;
+
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 42px;
+  --text-headline-lg--letter-spacing: -0.75px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 32px;
+  --text-headline-lg-mobile--letter-spacing: -0.5px;
+  --text-headline-lg-mobile--font-weight: 700;
+
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 30px;
+  --text-headline-md--letter-spacing: -0.5px;
+  --text-headline-md--font-weight: 700;
+
+  --text-headline-sm: 20px;
+  --text-headline-sm--line-height: 24px;
+  --text-headline-sm--letter-spacing: -0.25px;
+  --text-headline-sm--font-weight: 800;
+
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--letter-spacing: -0.2px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 21px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 18px;
+  --text-body-sm--letter-spacing: 0.1px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.2px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.4px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.5px;
+  --text-label-sm--font-weight: 600;
+
+  /* Motion */
+  --ease-state-change: ease-out;
+  --ease-sticker-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.shadow-ink {
+  box-shadow: 4px 4px 0 #151B26;
+}
+
+.shadow-ink-sm {
+  box-shadow: 2px 2px 0 #151B26;
+}
+
+.shadow-pop {
+  box-shadow: 4px 4px 0 #004E92;
+}
+
+.shadow-ink-lg {
+  box-shadow: 6px 6px 0 #151B26;
+}
+
+.sticker-ring {
+  box-shadow:
+    0 0 0 2px #151B26,
+    0 0 0 5px #F9F9FF,
+    3px 4px 0 4px rgba(21, 27, 38, 0.25);
+}
+
+dialog {
+  margin: auto;
+}
+
+dialog::backdrop {
+  background: rgba(21, 27, 38, 0.6);
+  backdrop-filter: blur(2px);
+}
+
+dialog.lightbox-dialog::backdrop {
+  background: rgba(10, 12, 18, 0.88);
+  backdrop-filter: blur(4px);
+}

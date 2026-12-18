@@ -1,0 +1,204 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { getCategoryBadgeBg, getProjectsData, getSiteData, type ProjectItem } from '../../lib/data';
+import { resolveAsset } from '../../lib/assets';
+import { url } from '../../lib/url';
+
+export function getStaticPaths() {
+  const { projects } = getProjectsData();
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: ProjectItem;
+}
+
+const { project } = Astro.props;
+const site = getSiteData();
+const posterAsset = resolveAsset(project.posterImage, project.slug);
+const badgeBg = getCategoryBadgeBg(project.category, project.badgeColor);
+
+const specRows = [
+  { label: 'Category', value: project.specs.category },
+  { label: 'Genre', value: project.specs.genre },
+  { label: 'Engine', value: project.specs.engine },
+  { label: 'Role', value: project.specs.role },
+  { label: 'Platform', value: project.specs.platform },
+];
+---
+
+<Layout
+  title={`${project.title} — Project Details | ${site.profile.fullName}`}
+  description={project.summary}
+  activeNav="projects"
+>
+  <!-- Contextual Subheader / Back Navigation -->
+  <section class="border-b border-ink-charcoal bg-light-surface-container-low px-gutter-lg py-gutter-md">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+      <a
+        href={url('/#showcase')}
+        class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-ink-charcoal shadow-ink-sm hover:bg-sticker-yellow transition-colors duration-100"
+      >
+        <Icon name="arrow_back" class="w-4 h-4" />
+        <span class="font-label text-label-md">Back to Projects</span>
+      </a>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <span
+          class:list={[
+            'font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full text-ink-charcoal border border-ink-charcoal uppercase',
+            badgeBg,
+          ]}
+        >
+          {project.categoryLabel}
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hero Split: Poster Window + Details Menu -->
+  <section class="max-w-7xl mx-auto px-gutter-lg py-gutter-xl">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <!-- Left Column: Key Poster Showcase (7 cols) -->
+      <article class="ui-card lg:col-span-7 rounded-lg bg-light-surface-container-lowest border border-ink-charcoal shadow-ink-lg overflow-hidden">
+        <header class="flex items-center justify-between px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary border-b border-ink-charcoal">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-sticker-yellow border border-ink-charcoal"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-light-surface-container-lowest border border-ink-charcoal"></span>
+          </div>
+          <span class="font-label text-label-sm uppercase opacity-90">{project.slug}</span>
+        </header>
+
+        <div class="p-gutter-md bg-sticker-sky">
+          <div class="rounded-xl border border-ink-charcoal bg-light-surface-container-lowest overflow-hidden">
+            {posterAsset ? (
+              <Image
+                src={posterAsset}
+                alt={project.posterAlt}
+                widths={[640, 1200]}
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                loading="eager"
+                fetchpriority="high"
+                class="w-full h-auto block"
+              />
+            ) : (
+              <div class="w-full aspect-video bg-light-surface-container flex flex-col items-center justify-center gap-gutter-xs text-center p-gutter-xl">
+                <Icon name="videogame_asset" class="w-10 h-10 text-light-primary" />
+                <span class="font-title text-title-md text-light-on-surface">
+                  {project.title} — Poster / Key Art Slot
+                </span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">
+                  Drop an image into src/assets/artworks/ and set posterImage in projects.yaml
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+      </article>
+
+      <!-- Right Column: Project Details Menu & CTA (5 cols) -->
+      <aside class="lg:col-span-5 flex flex-col gap-gutter-lg">
+        <div class="ui-card rounded-lg bg-light-surface-container-lowest border border-ink-charcoal shadow-ink p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-display text-display-lg-mobile md:text-headline-lg uppercase text-light-on-surface text-balance">
+              {project.title}
+            </h1>
+            <p class="font-title text-title-md text-light-primary">
+              {project.detailSubtitle}
+            </p>
+          </div>
+
+          <p class="font-body text-body-lg text-light-on-surface text-pretty">
+            {project.summary}
+          </p>
+
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            {project.description}
+          </p>
+
+          <!-- Primary CTA to itch.io -->
+          <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+            <a
+              href={project.playUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary border border-ink-charcoal shadow-ink transition-transform duration-100 ease-state-change hover:-translate-x-0.5 hover:-translate-y-0.5"
+            >
+              <Icon name={project.category === 'publishables' ? 'description' : 'stadia_controller'} class="w-4 h-4" />
+              <span class="font-label text-label-lg uppercase tracking-wide">{project.detailCtaLabel}</span>
+              <Icon name="open_in_new" class="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+
+        <!-- Details Menu Specs Table -->
+        <div class="ui-card rounded-lg bg-light-surface-container-lowest border border-ink-charcoal shadow-ink overflow-hidden">
+          <header class="px-gutter-md py-gutter-sm bg-sticker-sky border-b border-ink-charcoal flex items-center justify-between">
+            <span class="font-label text-label-md text-ink-charcoal uppercase">PROJECT DETAILS</span>
+            <Icon name="info" class="w-4 h-4 text-ink-charcoal" />
+          </header>
+          <dl class="p-gutter-md flex flex-col gap-gutter-xs text-body-sm">
+            {specRows.map((row, idx) => (
+              <div
+                class:list={[
+                  'flex items-center justify-between py-gutter-xs',
+                  idx < specRows.length - 1 && 'border-b border-light-outline-variant',
+                ]}
+              >
+                <dt class="font-body text-light-on-surface-variant">{row.label}</dt>
+                <dd class="font-label text-label-md text-light-on-surface">{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Project Screenshots Section -->
+  <section id="screenshots" class="max-w-7xl mx-auto px-gutter-lg pb-section">
+    <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-lg pb-gutter-sm border-b border-ink-charcoal">
+      <h2 class="font-headline text-headline-lg text-light-on-surface">
+        Project <span class="text-light-primary">screenshots</span>
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+      {project.screenshots.map((shot) => {
+        const shotAsset = resolveAsset(shot.image, project.slug);
+        const shotContained = shot.fit === 'contain';
+        return shotAsset ? (
+          <figure
+            class:list={[
+              'ui-card rounded-lg overflow-hidden border border-ink-charcoal shadow-ink-sm',
+              shotContained
+                ? 'aspect-video bg-light-surface-container flex items-center justify-center p-gutter-xs'
+                : 'bg-light-surface-container-lowest',
+            ]}
+          >
+            <Image
+              src={shotAsset}
+              alt={`${project.title} — ${shot.label}`}
+              widths={[480, 800]}
+              sizes="(max-width: 768px) 100vw, 33vw"
+              class:list={[
+                'block',
+                shotContained ? 'h-full w-auto max-w-full object-contain rounded' : 'w-full aspect-video object-cover',
+              ]}
+            />
+          </figure>
+        ) : (
+          <div class="w-full aspect-video rounded-lg border-2 border-dashed border-ink-charcoal bg-light-surface-container-lowest flex flex-col items-center justify-center gap-gutter-xs text-center p-gutter-md">
+            <Icon name="add_photo_alternate" class="w-7 h-7 text-light-on-surface-variant" />
+            <span class="font-label text-label-md text-light-on-surface">{shot.label}</span>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+</Layout>

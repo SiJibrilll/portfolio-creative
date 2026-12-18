@@ -1,0 +1,225 @@
+---
+import { getImage, Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { getArtworksData, getSiteData } from '../lib/data';
+import { resolveAsset } from '../lib/assets';
+import { url } from '../lib/url';
+
+const site = getSiteData();
+const gallery = getArtworksData();
+
+function parseHeightRatio(aspect: string): number {
+  const parts = aspect.split('/').map((n) => Number(n.trim()));
+  if (parts.length === 2 && parts[0] > 0 && parts[1] > 0) {
+    return parts[1] / parts[0];
+  }
+  return 1;
+}
+
+const resolvedArtworks = await Promise.all(
+  gallery.artworks.map(async (art) => {
+    const asset = resolveAsset(art.image);
+    const full = asset
+      ? await getImage({ src: asset, format: 'webp', width: Math.min(asset.width, 1600) })
+      : null;
+    const heightRatio = asset ? asset.height / asset.width : parseHeightRatio(art.aspect);
+    const aspectStyle = asset ? `${asset.width} / ${asset.height}` : art.aspect;
+    return { art, asset, fullSrc: full?.src ?? null, heightRatio, aspectStyle };
+  })
+);
+---
+
+<Layout
+  title={`Artwork Gallery — ${site.profile.fullName}`}
+  description={gallery.subtitle}
+  activeNav="gallery"
+>
+  <!-- Masthead -->
+  <section class="border-b border-ink-charcoal bg-light-surface-container-low px-gutter-lg py-gutter-lg">
+    <div class="max-w-7xl mx-auto flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <a
+          href={url('/#artworks')}
+          class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-ink-charcoal shadow-ink-sm hover:bg-sticker-yellow transition-colors duration-100"
+        >
+          <Icon name="arrow_back" class="w-4 h-4" />
+          <span class="font-label text-label-md">Back to Portfolio</span>
+        </a>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-pop-ink leading-none">
+          {gallery.headline}
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">
+          {gallery.subtitle}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Row-First (Top-Left to Bottom-Right) Masonry Board -->
+  <section id="masonry-board" class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg md:py-gutter-xl">
+    <div
+      id="masonry-grid"
+      class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter-md md:gap-gutter-lg items-start"
+    >
+      {resolvedArtworks.map(({ art, asset, fullSrc, heightRatio, aspectStyle }, index) => (
+        <figure
+          data-art-category={art.category}
+          data-height-ratio={heightRatio.toFixed(4)}
+          class="art-piece flex flex-col gap-gutter-xs"
+        >
+          {asset && fullSrc ? (
+            <button
+              type="button"
+              style={`aspect-ratio: ${aspectStyle};`}
+              class="lightbox-trigger group relative block w-full text-left rounded-lg overflow-hidden bg-light-surface-container cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+              data-lightbox-src={fullSrc}
+              data-lightbox-alt={art.alt}
+              data-lightbox-title={art.title}
+              aria-label={`Zoom artwork: ${art.title}`}
+            >
+              <Image
+                src={asset}
+                alt={art.alt}
+                widths={[480, 900]}
+                sizes="(max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                loading={index < 4 ? 'eager' : 'lazy'}
+                decoding="async"
+                class="w-full h-full object-cover block rounded-lg transition-transform duration-200 ease-state-change group-hover:scale-[1.02]"
+              />
+              <span class="pointer-events-none absolute bottom-gutter-sm right-gutter-sm inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-lowest/90 text-ink-charcoal border border-ink-charcoal shadow-ink-sm opacity-0 transition-opacity duration-150 group-hover:opacity-100">
+                <Icon name="zoom_in" class="w-4 h-4" />
+              </span>
+            </button>
+          ) : (
+            <div
+              style={`aspect-ratio: ${aspectStyle};`}
+              class="w-full rounded-lg bg-light-surface-container flex flex-col items-center justify-center gap-gutter-xs text-center p-gutter-md"
+            >
+              <Icon name="add_photo_alternate" class="w-7 h-7 text-light-on-surface-variant" />
+              <span class="font-label text-label-md text-light-on-surface-variant">
+                {art.placeholderLabel}
+              </span>
+            </div>
+          )}
+          <figcaption class="px-gutter-xs">
+            <span class="font-title text-body-md sm:text-title-md text-light-on-surface leading-snug">{art.title}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <!-- Click-to-Zoom Lightbox Dialog (Frameless / X-style) -->
+  <dialog
+    id="artwork-lightbox"
+    aria-label="Artwork preview"
+    class="lightbox-dialog open:flex items-center justify-center w-screen h-screen max-w-none max-h-none bg-transparent border-0 p-4 sm:p-8 overflow-hidden"
+  >
+    <button
+      type="button"
+      id="close-lightbox"
+      aria-label="Close lightbox"
+      class="fixed top-4 right-4 sm:top-6 sm:right-6 z-10 inline-flex items-center justify-center w-10 h-10 rounded-full bg-ink-charcoal/80 text-white border border-white/20 hover:bg-ink-charcoal transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+    >
+      <Icon name="close" class="w-5 h-5" />
+    </button>
+
+    <img
+      id="lightbox-image"
+      src=""
+      alt=""
+      class="max-h-[90vh] max-w-[92vw] w-auto h-auto object-contain rounded-lg select-none shadow-2xl"
+    />
+  </dialog>
+</Layout>
+
+<script>
+  // Row-first (top-left to bottom-right) shortest-column masonry layout.
+  // Guarantees the top of artworks.yaml fills the top row left-to-right,
+  // then places each subsequent item in the shortest column with zero layout shift.
+  const grid = document.getElementById('masonry-grid');
+  const originalItems = grid
+    ? Array.from(grid.querySelectorAll<HTMLElement>(':scope > .art-piece'))
+    : [];
+
+  function getColumnCount(): number {
+    const w = window.innerWidth;
+    if (w >= 1280) return 4;
+    if (w >= 1024) return 3;
+    return 2;
+  }
+
+  let currentCols = 0;
+
+  function layoutMasonry() {
+    if (!grid || originalItems.length === 0) return;
+    const cols = getColumnCount();
+    if (cols === currentCols) return;
+    currentCols = cols;
+
+    const columns: HTMLDivElement[] = [];
+    const heights: number[] = [];
+
+    for (let i = 0; i < cols; i++) {
+      const col = document.createElement('div');
+      col.className = 'flex-1 min-w-0 flex flex-col gap-gutter-md md:gap-gutter-lg';
+      columns.push(col);
+      heights.push(0);
+    }
+
+    // Approximate caption + gap overhead in column-width units
+    const CAPTION_WEIGHT = 0.14;
+
+    originalItems.forEach((item, idx) => {
+      const ratio = Number(item.dataset.heightRatio) || 1;
+      // First row strictly fills left-to-right (0..cols-1);
+      // after that, pick the shortest column (ties go to the leftmost column).
+      let targetCol = idx < cols ? idx : 0;
+      if (idx >= cols) {
+        for (let c = 1; c < cols; c++) {
+          if (heights[c] < heights[targetCol]) {
+            targetCol = c;
+          }
+        }
+      }
+      columns[targetCol].appendChild(item);
+      heights[targetCol] += ratio + CAPTION_WEIGHT;
+    });
+
+    grid.className = 'flex items-start gap-gutter-md md:gap-gutter-lg';
+    grid.replaceChildren(...columns);
+  }
+
+  layoutMasonry();
+  window.addEventListener('resize', layoutMasonry);
+
+  // Frameless Lightbox
+  const lightbox = document.getElementById('artwork-lightbox') as HTMLDialogElement | null;
+  const lightboxImg = document.getElementById('lightbox-image') as HTMLImageElement | null;
+  const closeLightbox = document.getElementById('close-lightbox');
+
+  document.querySelectorAll<HTMLButtonElement>('.lightbox-trigger').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const src = trigger.dataset.lightboxSrc ?? '';
+      const alt = trigger.dataset.lightboxAlt ?? '';
+
+      if (lightboxImg) {
+        lightboxImg.src = src;
+        lightboxImg.alt = alt;
+      }
+      lightbox?.showModal();
+    });
+  });
+
+  closeLightbox?.addEventListener('click', () => lightbox?.close());
+
+  lightbox?.addEventListener('click', (event) => {
+    if (event.target === lightbox) {
+      lightbox.close();
+    }
+  });
+</script>
