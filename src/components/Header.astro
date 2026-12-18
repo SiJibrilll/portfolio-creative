@@ -12,32 +12,36 @@ const site = getSiteData();
 
 const navLinkClass = (isActive: boolean) =>
   isActive
-    ? 'text-[15px] font-semibold text-cobalt transition-colors duration-150'
-    : 'text-[15px] font-medium text-ink-muted hover:text-ink transition-colors duration-150';
+    ? 'px-3.5 py-1.5 rounded-full bg-cobalt-soft text-cobalt text-[15px] font-bold transition-colors duration-150'
+    : 'px-3.5 py-1.5 rounded-full text-ink-muted hover:text-ink hover:bg-paper-warm text-[15px] font-semibold transition-colors duration-150';
 
 const mobileLinkClass = (isActive: boolean) =>
   isActive
-    ? 'flex items-center justify-between px-4 py-2.5 rounded-xl bg-cobalt-tint text-cobalt font-semibold text-[15px]'
-    : 'flex items-center justify-between px-4 py-2.5 rounded-xl bg-paper-card text-ink hover:bg-paper-subtle font-medium text-[15px] border border-hairline transition-colors duration-150';
+    ? 'flex items-center justify-between px-4 py-2.5 rounded-xl bg-cobalt-soft text-cobalt font-bold text-[15px]'
+    : 'flex items-center justify-between px-4 py-2.5 rounded-xl bg-paper-card text-ink hover:bg-paper-warm font-semibold text-[15px] border border-hairline transition-colors duration-150';
 ---
 
-<header class="sticky top-0 z-40 bg-paper/92 backdrop-blur-md border-b border-hairline">
+<header class="sticky top-0 z-40 bg-paper/94 backdrop-blur-md border-b border-hairline">
   <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
     <a href={url('/')} class="inline-flex items-center gap-2.5 group min-w-0">
       <span
-        class="w-3 h-3 rounded-full bg-marigold ring-4 ring-marigold-tint transition-transform duration-200 group-hover:scale-110 shrink-0"
+        class="w-8 h-8 rounded-xl bg-sunny text-ink inline-flex items-center justify-center shadow-[0_2.5px_0_#D49B00] transition-transform duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-12 group-hover:scale-105 shrink-0"
         aria-hidden="true"
-      ></span>
-      <span class="font-display text-lg font-bold tracking-[-0.02em] text-ink truncate">
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4">
+          <path d="M12 2 14.8 9.2 22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8L12 2Z" />
+        </svg>
+      </span>
+      <span class="font-display text-lg font-extrabold tracking-[-0.02em] text-ink truncate">
         Jibrilian
       </span>
-      <span class="hidden lg:inline text-sm text-ink-subtle font-normal truncate">
+      <span class="hidden lg:inline text-sm font-medium text-ink-subtle truncate">
         · Kedathon Works
       </span>
     </a>
 
     <!-- Desktop Navigation -->
-    <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7 shrink-0">
+    <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1.5 shrink-0">
       <a href={url('/#showcase')} class={navLinkClass(active === 'projects')}>Projects</a>
       <a href={url('/gallery')} class={navLinkClass(active === 'gallery')}>Gallery</a>
       <a href={url('/profile')} class={navLinkClass(active === 'profile')}>About</a>
@@ -45,7 +49,7 @@ const mobileLinkClass = (isActive: boolean) =>
         href={site.profile.itchUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1 text-[15px] font-medium text-ink-muted hover:text-ink transition-colors duration-150"
+        class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-ink-muted hover:text-ink hover:bg-paper-warm text-[15px] font-semibold transition-colors duration-150"
       >
         <span>itch.io</span>
         <Icon name="open_in_new" class="w-3.5 h-3.5 opacity-60" />
@@ -53,7 +57,7 @@ const mobileLinkClass = (isActive: boolean) =>
       <button
         type="button"
         data-open-resume
-        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cobalt text-white text-sm font-semibold hover:bg-cobalt-hover transition-colors duration-150 cursor-pointer"
+        class="btn-tactile btn-cobalt ml-2 px-4 py-2 text-sm"
       >
         <span>Resume &amp; Contact</span>
       </button>
@@ -67,7 +71,7 @@ const mobileLinkClass = (isActive: boolean) =>
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
         aria-label="Toggle navigation menu"
-        class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-paper-card text-ink border border-hairline-strong hover:bg-paper-subtle transition-colors duration-150 cursor-pointer"
+        class="btn-tactile btn-paper w-10 h-10 p-0"
       >
         <span id="mobile-menu-icon-open"><Icon name="menu" class="w-5 h-5" /></span>
         <span id="mobile-menu-icon-close" hidden><Icon name="close" class="w-5 h-5" /></span>
@@ -106,7 +110,7 @@ const mobileLinkClass = (isActive: boolean) =>
     <button
       type="button"
       data-open-resume
-      class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-cobalt text-white font-semibold text-sm hover:bg-cobalt-hover transition-colors duration-150 cursor-pointer"
+      class="btn-tactile btn-cobalt w-full px-4 py-2.5 text-sm"
     >
       <Icon name="description" class="w-4 h-4" />
       <span>Resume &amp; Contact</span>

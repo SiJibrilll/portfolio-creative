@@ -27,259 +27,263 @@ for (const project of projects) {
 }
 
 const homeArtworks = artworks.filter((a) => a.featuredOnHome).slice(0, 3);
+const printTilts = ['md:-rotate-1', 'md:rotate-1', 'md:-rotate-1'];
 ---
 
 <Layout title={site.seo.defaultTitle} description={site.seo.defaultDescription} activeNav="home">
-  <!-- Opening Stage: Creator Intro + Featured Playable World -->
-  <section id="about" class="max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-16 md:pt-14 md:pb-24">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-      <!-- Left: Personal Creator Introduction (5 cols) -->
-      <div class="lg:col-span-5 flex flex-col gap-6">
-        <h1 class="font-display text-4xl sm:text-[2.85rem] font-extrabold tracking-[-0.03em] leading-[1.08] text-ink">
-          {site.intro.headlinePrefix}{' '}
-          <span class="text-cobalt">{site.intro.headlineAccent}</span>{' '}
-          {site.intro.headlineSuffix}
-        </h1>
+  <!-- Chapter 1: Sunny Adventure Booklet Hero + Featured Build -->
+  <section id="about" class="bg-sunny dot-grid-warm border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-14 md:pt-14 md:pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left: Creator Intro (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <h1 class="font-display text-4xl sm:text-[2.9rem] font-extrabold tracking-[-0.03em] leading-[1.06] text-ink">
+            {site.intro.headlinePrefix}{' '}
+            <span class="text-cobalt">{site.intro.headlineAccent}</span>{' '}
+            {site.intro.headlineSuffix}
+          </h1>
 
-        <p class="text-base sm:text-[17px] text-ink-muted leading-relaxed max-w-prose">
-          {site.intro.summary}
-        </p>
+          <p class="text-base sm:text-[17px] text-ink/85 font-medium leading-relaxed max-w-prose">
+            {site.intro.summary}
+          </p>
 
-        <!-- Creator Portrait & Studio Note -->
-        <a
-          href={url('/profile')}
-          class="group inline-flex items-center gap-3.5 py-2 pr-4 pl-2 rounded-full bg-paper-subtle/80 border border-hairline w-fit hover:border-hairline-strong transition-colors"
-        >
-          {avatarAsset ? (
-            <Image
-              src={avatarAsset}
-              alt={site.profile.fullName}
-              widths={[96, 160]}
-              sizes="48px"
-              loading="eager"
-              class="w-11 h-11 rounded-full object-cover border border-hairline shrink-0"
-            />
-          ) : (
-            <span class="w-11 h-11 rounded-full bg-cobalt-tint text-cobalt inline-flex items-center justify-center shrink-0">
-              <Icon name="person" class="w-5 h-5" />
-            </span>
-          )}
-          <div class="flex flex-col leading-tight">
-            <span class="font-display font-bold text-sm text-ink group-hover:text-cobalt transition-colors">
-              {site.profile.fullName}
-            </span>
-            <span class="text-xs text-ink-subtle mt-0.5">
-              {site.profile.studioRole} · {site.profile.location}
-            </span>
+          <!-- Creator Passport Chip -->
+          <a
+            href={url('/profile')}
+            class="group inline-flex items-center gap-3.5 py-2 pr-5 pl-2 rounded-full bg-paper-card border border-ink/10 shadow-[0_3px_0_rgba(20,27,45,0.1)] w-fit transition-transform duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5"
+          >
+            {avatarAsset ? (
+              <Image
+                src={avatarAsset}
+                alt={site.profile.fullName}
+                widths={[96, 160]}
+                sizes="48px"
+                loading="eager"
+                class="w-11 h-11 rounded-full object-cover border border-hairline shrink-0"
+              />
+            ) : (
+              <span class="w-11 h-11 rounded-full bg-cobalt-soft text-cobalt inline-flex items-center justify-center shrink-0">
+                <Icon name="person" class="w-5 h-5" />
+              </span>
+            )}
+            <div class="flex flex-col leading-tight">
+              <span class="font-display font-extrabold text-sm text-ink group-hover:text-cobalt transition-colors">
+                {site.profile.fullName}
+              </span>
+              <span class="text-xs font-medium text-ink-subtle mt-0.5">
+                {site.profile.studioRole}
+              </span>
+            </div>
+          </a>
+
+          <!-- Tactile Primary Actions -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a href="#showcase" class="btn-tactile btn-cobalt px-6 py-3 text-sm">
+              <Icon name="play_arrow" class="w-4 h-4" />
+              <span>Browse Games &amp; Worlds</span>
+            </a>
+            <a href={url('/gallery')} class="btn-tactile btn-paper px-5 py-3 text-sm">
+              <span>Art Gallery</span>
+              <Icon name="arrow_forward" class="w-4 h-4" />
+            </a>
           </div>
-        </a>
+        </div>
 
-        <!-- Primary Actions -->
-        <div class="flex flex-wrap items-center gap-3 pt-1">
-          <a
-            href="#showcase"
-            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-cobalt text-white font-semibold text-sm hover:bg-cobalt-hover transition-colors duration-150"
-          >
-            <Icon name="play_arrow" class="w-4 h-4" />
-            <span>Browse Games &amp; Worlds</span>
-          </a>
-          <a
-            href={url('/gallery')}
-            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-paper-card text-ink border border-hairline-strong font-semibold text-sm hover:bg-paper-subtle transition-colors duration-150"
-          >
-            <span>Art Gallery</span>
-            <Icon name="arrow_forward" class="w-4 h-4" />
-          </a>
+        <!-- Right: Featured Playable Build Plate (7 cols) -->
+        {featuredProject && (
+          <article class="lg:col-span-7 rounded-3xl bg-paper-card border border-ink/10 shadow-[0_8px_0_rgba(180,126,0,0.28),0_22px_40px_-14px_rgba(20,27,45,0.2)] overflow-hidden">
+            <a
+              href={url(`/projects/${featuredProject.slug}`)}
+              class="group block relative overflow-hidden bg-paper-warm border-b border-hairline"
+            >
+              {featuredPoster ? (
+                <Image
+                  src={featuredPoster}
+                  alt={featuredProject.posterAlt}
+                  widths={[640, 1100]}
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  loading="eager"
+                  fetchpriority="high"
+                  class="w-full aspect-[16/10] object-cover block transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-[1.03]"
+                />
+              ) : (
+                <div class="w-full aspect-[16/10] flex flex-col items-center justify-center gap-2 text-ink-subtle p-8">
+                  <Icon name="videogame_asset" class="w-10 h-10 text-cobalt" />
+                  <span class="font-display font-bold text-ink">{featuredProject.title}</span>
+                </div>
+              )}
+            </a>
+
+            <div class="p-6 sm:p-7 flex flex-col gap-4">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div>
+                  <h2 class="font-display text-2xl sm:text-[1.75rem] font-extrabold tracking-[-0.025em] text-ink leading-tight">
+                    <a
+                      href={url(`/projects/${featuredProject.slug}`)}
+                      class="hover:text-cobalt transition-colors"
+                    >
+                      {featuredProject.title}
+                    </a>
+                  </h2>
+                  <p class="text-xs font-medium text-ink-subtle mt-1">
+                    {featuredProject.subtitle}
+                  </p>
+                </div>
+                <span class="self-start px-3 py-1 rounded-full bg-coral-soft text-coral-deep text-xs font-bold">
+                  Featured Build
+                </span>
+              </div>
+
+              <p class="text-[15px] text-ink-muted leading-relaxed max-w-prose">
+                {featuredProject.summary}
+              </p>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-hairline">
+                <a
+                  href={featuredProject.playUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-tactile btn-cobalt px-5 py-2.5 text-sm"
+                >
+                  <Icon name="stadia_controller" class="w-4 h-4" />
+                  <span>Play in Browser</span>
+                </a>
+
+                <a
+                  href={url(`/projects/${featuredProject.slug}`)}
+                  class="ink-link text-sm font-bold text-cobalt"
+                >
+                  <span>Inspect Project</span>
+                  <Icon name="arrow_forward" class="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+          </article>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 2: Field Log — Playable Games & Creative Projects -->
+  <section id="showcase" class="bg-paper dot-grid-paper">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 md:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="flex flex-col gap-1.5">
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-ink">
+            Creative Projects &amp; <span class="text-cobalt">Playable Builds</span>
+          </h2>
+          <p class="text-base text-ink-muted">
+            Play it in the browser or flip through the worlds behind them.
+          </p>
+        </div>
+
+        <!-- Tactile Bookmark Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-2.5" role="group" aria-label="Filter projects by category">
+          {categories.map((cat, idx) => {
+            const isDefault = idx === 0;
+            return (
+              <button
+                type="button"
+                data-filter={cat.id}
+                aria-pressed={isDefault ? 'true' : 'false'}
+                class:list={[
+                  'filter-btn btn-tactile px-4 py-2 text-sm',
+                  isDefault ? 'btn-cobalt' : 'btn-paper',
+                ]}
+              >
+                <span>{cat.label}</span>
+                <span class="text-xs font-semibold opacity-80 tabular-nums">
+                  {categoryCounts.get(cat.id) ?? 0}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      <!-- Right: Featured Playable Build Plate (7 cols) -->
-      {featuredProject && (
-        <article class="lg:col-span-7 rounded-2xl bg-paper-card border border-hairline plate-shadow overflow-hidden">
-          <a
-            href={url(`/projects/${featuredProject.slug}`)}
-            class="group block relative overflow-hidden bg-paper-subtle border-b border-hairline"
-          >
-            {featuredPoster ? (
-              <Image
-                src={featuredPoster}
-                alt={featuredProject.posterAlt}
-                widths={[640, 1100]}
-                sizes="(max-width: 1024px) 100vw, 58vw"
-                loading="eager"
-                fetchpriority="high"
-                class="w-full aspect-[16/10] object-cover block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025]"
-              />
-            ) : (
-              <div class="w-full aspect-[16/10] flex flex-col items-center justify-center gap-2 text-ink-subtle p-8">
-                <Icon name="videogame_asset" class="w-10 h-10 text-cobalt" />
-                <span class="font-display font-bold text-ink">{featuredProject.title}</span>
-              </div>
-            )}
-          </a>
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch">
+        {projects.map((project) => (
+          <ProjectCard project={project} />
+        ))}
 
-          <div class="p-6 sm:p-7 flex flex-col gap-5">
-            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-              <div>
-                <h2 class="font-display text-2xl sm:text-[1.75rem] font-extrabold tracking-[-0.025em] text-ink leading-tight">
-                  <a
-                    href={url(`/projects/${featuredProject.slug}`)}
-                    class="hover:text-cobalt transition-colors"
-                  >
-                    {featuredProject.title}
-                  </a>
-                </h2>
-                <p class="text-xs font-mono text-ink-subtle mt-1">
-                  {featuredProject.subtitle}
-                </p>
-              </div>
-              <span class="self-start px-3 py-1 rounded-full bg-marigold-tint text-ink text-xs font-semibold">
-                Featured Build
-              </span>
-            </div>
-
-            <p class="text-[15px] text-ink-muted leading-relaxed max-w-prose">
-              {featuredProject.summary}
-            </p>
-
-            <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-hairline">
-              <a
-                href={featuredProject.playUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-marigold text-ink font-bold text-sm hover:brightness-95 transition-all duration-150"
-              >
-                <Icon name="stadia_controller" class="w-4 h-4" />
-                <span>Play in Browser</span>
-              </a>
-
-              <a
-                href={url(`/projects/${featuredProject.slug}`)}
-                class="ink-link text-sm font-semibold text-cobalt"
-              >
-                <span>Inspect Project</span>
-                <Icon name="arrow_forward" class="w-4 h-4" />
-              </a>
-            </div>
-          </div>
-        </article>
-      )}
-    </div>
-  </section>
-
-  <!-- Playable Games & Creative Projects -->
-  <section id="showcase" class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-20 border-t border-hairline">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-      <div class="flex flex-col gap-1.5">
-        <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-ink">
-          Creative Projects &amp; <span class="text-cobalt">Playable Builds</span>
-        </h2>
-        <p class="text-base text-ink-muted">
-          Play it in the browser or read about the worlds behind them.
-        </p>
-      </div>
-
-      <!-- Clean Inline Category Filter -->
-      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by category">
-        {categories.map((cat, idx) => {
-          const isDefault = idx === 0;
-          return (
-            <button
-              type="button"
-              data-filter={cat.id}
-              aria-pressed={isDefault ? 'true' : 'false'}
-              class:list={[
-                'filter-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold transition-colors duration-150 cursor-pointer border',
-                isDefault
-                  ? 'bg-ink text-white border-ink'
-                  : 'bg-paper-card text-ink-muted border-hairline-strong hover:text-ink hover:bg-paper-subtle',
-              ]}
-            >
-              <span>{cat.label}</span>
-              <span class="text-xs font-mono opacity-75 tabular-nums">
-                {categoryCounts.get(cat.id) ?? 0}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-    </div>
-
-    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch">
-      {projects.map((project) => (
-        <ProjectCard project={project} />
-      ))}
-
-      <div
-        id="empty-filter-state"
-        hidden
-        class="md:col-span-2 rounded-2xl bg-paper-card border border-hairline p-12 text-center flex flex-col items-center gap-3"
-      >
-        <Icon name="inventory_2" class="w-8 h-8 text-ink-subtle" />
-        <p class="font-display text-lg font-bold text-ink">Nothing in this category yet</p>
-        <p class="text-sm text-ink-muted">
-          More projects and experiments will live here soon.
-        </p>
-        <button
-          type="button"
-          id="reset-filter-btn"
-          class="mt-2 px-5 py-2 rounded-full bg-cobalt text-white text-sm font-semibold cursor-pointer hover:bg-cobalt-hover transition-colors"
+        <div
+          id="empty-filter-state"
+          hidden
+          class="md:col-span-2 rounded-3xl bg-paper-card border border-hairline p-12 text-center flex flex-col items-center gap-3"
         >
-          Show All Projects
-        </button>
+          <Icon name="inventory_2" class="w-8 h-8 text-ink-subtle" />
+          <p class="font-display text-lg font-extrabold text-ink">Nothing in this category yet</p>
+          <p class="text-sm text-ink-muted">
+            More projects and experiments will live here soon.
+          </p>
+          <button
+            type="button"
+            id="reset-filter-btn"
+            class="btn-tactile btn-cobalt mt-2 px-5 py-2 text-sm"
+          >
+            Show All Projects
+          </button>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Newest Artworks Showcase -->
-  <section id="artworks" class="bg-paper-subtle/60 border-t border-hairline">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 md:py-20">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-        <div class="flex flex-col gap-1.5">
-          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-ink">
-            Newest <span class="text-cobalt">Artworks</span>
+  <!-- Chapter 3: Electric Cobalt Sketchbook Showcase -->
+  <section id="artworks" class="bg-cobalt dot-grid-cobalt border-y border-cobalt-deep/20 text-white">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 md:py-22">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+        <div class="flex flex-col gap-2">
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-white">
+            Newest <span class="text-sunny">Artworks</span>
           </h2>
-          <p class="text-base text-ink-muted">
-            Character designs, illustrations, and 3D studies — human-made.
+          <p class="text-base text-white/85 max-w-prose">
+            Character designs, illustrations, and 3D studies.
           </p>
         </div>
 
         <a
           href={url('/gallery')}
-          class="ink-link text-sm font-semibold text-cobalt self-start sm:self-auto"
+          class="btn-tactile btn-sunny px-5 py-2.5 text-sm self-start sm:self-auto"
         >
           <span>View Full Gallery ({artworks.length})</span>
           <Icon name="arrow_forward" class="w-4 h-4" />
         </a>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-7 items-start">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-7 md:gap-8 items-start">
         {homeArtworks.map((art, index) => {
           const asset = resolveAsset(art.image);
+          const tilt = printTilts[index % printTilts.length];
           return (
             <a
               href={url('/gallery')}
-              class="group flex flex-col gap-3"
+              class:list={[
+                'sketch-print group flex flex-col gap-3 rounded-2xl bg-paper-card p-3 pb-4 text-ink',
+                tilt,
+              ]}
             >
-              <div class="rounded-2xl overflow-hidden bg-paper-card border border-hairline plate-shadow plate-shadow-hover">
+              <div class="rounded-xl overflow-hidden bg-paper-warm">
                 {asset ? (
                   <Image
                     src={asset}
                     alt={art.alt}
                     widths={[420, 760]}
                     sizes="(max-width: 640px) 100vw, 33vw"
-                    class="w-full aspect-[4/5] object-cover block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                    class="w-full aspect-[4/5] object-cover block transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-[1.03]"
                   />
                 ) : (
-                  <div class="w-full aspect-[4/5] bg-paper-subtle flex flex-col items-center justify-center gap-2 text-ink-subtle p-6">
+                  <div class="w-full aspect-[4/5] bg-paper-warm flex flex-col items-center justify-center gap-2 text-ink-subtle p-6">
                     <Icon name="add_photo_alternate" class="w-7 h-7" />
                     <span class="text-sm font-medium">Artwork {String(index + 1).padStart(2, '0')}</span>
                   </div>
                 )}
               </div>
-              <span class="font-display font-bold text-base text-ink group-hover:text-cobalt transition-colors px-1">
-                {art.title}
-              </span>
+              <div class="flex items-center justify-between gap-2 px-1">
+                <span class="font-display font-extrabold text-base text-ink group-hover:text-cobalt transition-colors">
+                  {art.title}
+                </span>
+                <Icon name="arrow_forward" class="w-4 h-4 text-ink-subtle group-hover:text-cobalt transition-colors shrink-0" />
+              </div>
             </a>
           );
         })}
@@ -287,45 +291,47 @@ const homeArtworks = artworks.filter((a) => a.featuredOnHome).slice(0, 3);
     </div>
   </section>
 
-  <!-- Studio Experience -->
-  <section id="experience" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 md:py-20">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-      <div class="lg:col-span-4 flex flex-col gap-2">
-        <h2 class="font-display text-3xl font-extrabold tracking-[-0.025em] text-ink">
-          Studio <span class="text-cobalt">Experience</span>
-        </h2>
-        <p class="text-[15px] text-ink-muted leading-relaxed">
-          {site.experience.subtitle}
-        </p>
-      </div>
+  <!-- Chapter 4: Studio Experience -->
+  <section id="experience" class="bg-paper">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 md:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div class="lg:col-span-4 flex flex-col gap-2">
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-ink">
+            Studio <span class="text-clover">Experience</span>
+          </h2>
+          <p class="text-[15px] text-ink-muted leading-relaxed">
+            {site.experience.subtitle}
+          </p>
+        </div>
 
-      <div class="lg:col-span-8 flex flex-col gap-6">
-        {site.experience.items.map((exp) => (
-          <article class="rounded-2xl bg-paper-card border border-hairline plate-shadow p-6 sm:p-7 flex flex-col gap-4">
-            <header class="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <h3 class="font-display text-xl font-bold text-ink">{exp.role}</h3>
-                <p class="text-sm font-semibold text-cobalt mt-0.5">{exp.studio}</p>
-              </div>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-moss-tint text-moss text-xs font-semibold">
-                <span class="w-1.5 h-1.5 rounded-full bg-moss" aria-hidden="true"></span>
-                <span>{exp.status}</span>
-              </span>
-            </header>
-
-            <p class="text-[15px] text-ink-muted leading-relaxed max-w-prose">
-              {exp.description}
-            </p>
-
-            <footer class="flex flex-wrap items-center gap-2 pt-3 border-t border-hairline">
-              {exp.tags.map((tag) => (
-                <span class="px-3 py-1 rounded-full bg-paper-subtle text-ink-muted text-xs font-medium">
-                  {tag}
+        <div class="lg:col-span-8 flex flex-col gap-6">
+          {site.experience.items.map((exp) => (
+            <article class="booklet-card booklet-card-moss rounded-3xl p-6 sm:p-8 flex flex-col gap-4">
+              <header class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-display text-xl sm:text-2xl font-extrabold text-ink">{exp.role}</h3>
+                  <p class="text-sm font-bold text-cobalt mt-0.5">{exp.studio}</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-clover-soft text-clover-deep text-xs font-bold">
+                  <span class="w-2 h-2 rounded-full bg-clover" aria-hidden="true"></span>
+                  <span>{exp.status}</span>
                 </span>
-              ))}
-            </footer>
-          </article>
-        ))}
+              </header>
+
+              <p class="text-[15px] text-ink-muted leading-relaxed max-w-prose">
+                {exp.description}
+              </p>
+
+              <footer class="flex flex-wrap items-center gap-2 pt-3 border-t border-hairline">
+                {exp.tags.map((tag) => (
+                  <span class="px-3.5 py-1 rounded-full bg-paper-warm text-ink text-xs font-semibold">
+                    {tag}
+                  </span>
+                ))}
+              </footer>
+            </article>
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -346,14 +352,8 @@ const homeArtworks = artworks.filter((a) => a.featuredOnHome).slice(0, 3);
       filterBtns.forEach((b) => {
         const isSelected = b === btn;
         b.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-        b.classList.toggle('bg-ink', isSelected);
-        b.classList.toggle('text-white', isSelected);
-        b.classList.toggle('border-ink', isSelected);
-        b.classList.toggle('bg-paper-card', !isSelected);
-        b.classList.toggle('text-ink-muted', !isSelected);
-        b.classList.toggle('border-hairline-strong', !isSelected);
-        b.classList.toggle('hover:text-ink', !isSelected);
-        b.classList.toggle('hover:bg-paper-subtle', !isSelected);
+        b.classList.toggle('btn-cobalt', isSelected);
+        b.classList.toggle('btn-paper', !isSelected);
       });
 
       let visible = 0;

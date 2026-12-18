@@ -44,12 +44,12 @@ const artFilters = [
   description={gallery.subtitle}
   activeNav="gallery"
 >
-  <!-- Gallery Header -->
-  <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-8 border-b border-hairline">
-    <div class="flex flex-col gap-6">
+  <!-- Bold Cobalt Sketchbook Header -->
+  <section class="bg-cobalt dot-grid-cobalt text-white border-b border-cobalt-deep/20">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-12 flex flex-col gap-6">
       <a
         href={url('/#artworks')}
-        class="ink-link text-sm font-medium text-ink-muted hover:text-ink w-fit"
+        class="btn-tactile btn-paper px-4 py-2 text-xs sm:text-sm w-fit"
       >
         <Icon name="arrow_back" class="w-4 h-4" />
         <span>Back to Portfolio</span>
@@ -57,15 +57,15 @@ const artFilters = [
 
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div class="flex flex-col gap-2">
-          <h1 class="font-display text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] text-ink leading-none">
+          <h1 class="font-display text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] text-white leading-none">
             {gallery.headline}
           </h1>
-          <p class="text-base text-ink-muted max-w-prose">
+          <p class="text-base text-white/85 max-w-prose">
             {gallery.subtitle}
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter artworks by medium">
+        <div class="flex flex-wrap items-center gap-2.5" role="group" aria-label="Filter artworks by medium">
           {artFilters.map((f, idx) => {
             const isDefault = idx === 0;
             return (
@@ -74,14 +74,12 @@ const artFilters = [
                 data-art-filter={f.id}
                 aria-pressed={isDefault ? 'true' : 'false'}
                 class:list={[
-                  'art-filter-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold transition-colors duration-150 cursor-pointer border',
-                  isDefault
-                    ? 'bg-ink text-white border-ink'
-                    : 'bg-paper-card text-ink-muted border-hairline-strong hover:text-ink hover:bg-paper-subtle',
+                  'art-filter-btn btn-tactile px-4 py-2 text-sm',
+                  isDefault ? 'btn-sunny' : 'btn-paper',
                 ]}
               >
                 <span>{f.label}</span>
-                <span class="text-xs font-mono opacity-75 tabular-nums">{f.count}</span>
+                <span class="text-xs font-semibold opacity-80 tabular-nums">{f.count}</span>
               </button>
             );
           })}
@@ -91,54 +89,58 @@ const artFilters = [
   </section>
 
   <!-- Row-First (Top-Left to Bottom-Right) Masonry Board -->
-  <section id="masonry-board" class="max-w-6xl mx-auto px-5 sm:px-8 py-10 md:py-12">
-    <div
-      id="masonry-grid"
-      class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6 items-start"
-    >
-      {resolvedArtworks.map(({ art, asset, fullSrc, heightRatio, aspectStyle }, index) => (
-        <figure
-          data-art-category={art.category}
-          data-height-ratio={heightRatio.toFixed(4)}
-          class="art-piece flex flex-col gap-2"
-        >
-          {asset && fullSrc ? (
-            <button
-              type="button"
-              style={`aspect-ratio: ${aspectStyle};`}
-              class="lightbox-trigger group relative block w-full text-left rounded-xl overflow-hidden bg-paper-subtle border border-hairline cursor-zoom-in plate-shadow-hover"
-              data-lightbox-src={fullSrc}
-              data-lightbox-alt={art.alt}
-              data-lightbox-title={art.title}
-              aria-label={`Zoom artwork: ${art.title}`}
-            >
-              <Image
-                src={asset}
-                alt={art.alt}
-                widths={[480, 900]}
-                sizes="(max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
-                loading={index < 4 ? 'eager' : 'lazy'}
-                decoding="async"
-                class="w-full h-full object-cover block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
-              />
-              <span class="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center justify-center w-8 h-8 rounded-full bg-paper-card/90 text-ink border border-hairline opacity-0 transition-opacity duration-200 group-hover:opacity-100 shadow-sm">
-                <Icon name="zoom_in" class="w-4 h-4" />
-              </span>
-            </button>
-          ) : (
-            <div
-              style={`aspect-ratio: ${aspectStyle};`}
-              class="w-full rounded-xl bg-paper-subtle border border-hairline flex flex-col items-center justify-center gap-2 text-center p-4 text-ink-subtle"
-            >
-              <Icon name="add_photo_alternate" class="w-7 h-7" />
-              <span class="text-xs font-mono">{art.placeholderLabel}</span>
-            </div>
-          )}
-          <figcaption class="px-0.5">
-            <span class="text-sm font-medium text-ink leading-snug">{art.title}</span>
-          </figcaption>
-        </figure>
-      ))}
+  <section id="masonry-board" class="bg-paper dot-grid-paper">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10 md:py-12">
+      <div
+        id="masonry-grid"
+        class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6 items-start"
+      >
+        {resolvedArtworks.map(({ art, asset, fullSrc, heightRatio, aspectStyle }, index) => (
+          <figure
+            data-art-category={art.category}
+            data-height-ratio={heightRatio.toFixed(4)}
+            class="art-piece flex flex-col gap-2"
+          >
+            {asset && fullSrc ? (
+              <button
+                type="button"
+                style={`aspect-ratio: ${aspectStyle};`}
+                class="lightbox-trigger booklet-card group relative block w-full text-left rounded-2xl overflow-hidden bg-paper-card p-1.5 cursor-zoom-in"
+                data-lightbox-src={fullSrc}
+                data-lightbox-alt={art.alt}
+                data-lightbox-title={art.title}
+                aria-label={`Zoom artwork: ${art.title}`}
+              >
+                <div class="w-full h-full rounded-xl overflow-hidden bg-paper-warm">
+                  <Image
+                    src={asset}
+                    alt={art.alt}
+                    widths={[480, 900]}
+                    sizes="(max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                    loading={index < 4 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    class="w-full h-full object-cover block transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-[1.03]"
+                  />
+                </div>
+                <span class="pointer-events-none absolute bottom-3.5 right-3.5 inline-flex items-center justify-center w-8 h-8 rounded-full bg-sunny text-ink shadow-[0_2px_0_#D49B00] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                  <Icon name="zoom_in" class="w-4 h-4" />
+                </span>
+              </button>
+            ) : (
+              <div
+                style={`aspect-ratio: ${aspectStyle};`}
+                class="w-full rounded-2xl bg-paper-warm border border-hairline flex flex-col items-center justify-center gap-2 text-center p-4 text-ink-subtle"
+              >
+                <Icon name="add_photo_alternate" class="w-7 h-7" />
+                <span class="text-xs font-medium tabular-nums">{art.placeholderLabel}</span>
+              </div>
+            )}
+            <figcaption class="px-1">
+              <span class="text-sm font-semibold text-ink leading-snug">{art.title}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -152,7 +154,7 @@ const artFilters = [
       type="button"
       id="close-lightbox"
       aria-label="Close lightbox"
-      class="fixed top-4 right-4 sm:top-6 sm:right-6 z-10 inline-flex items-center justify-center w-10 h-10 rounded-full bg-ink/80 text-white border border-white/20 hover:bg-ink transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      class="fixed top-4 right-4 sm:top-6 sm:right-6 z-10 inline-flex items-center justify-center w-10 h-10 rounded-full bg-ink/85 text-white border border-white/25 hover:bg-ink transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
     >
       <Icon name="close" class="w-5 h-5" />
     </button>
@@ -161,9 +163,9 @@ const artFilters = [
       id="lightbox-image"
       src=""
       alt=""
-      class="max-h-[84vh] max-w-[92vw] w-auto h-auto object-contain rounded-xl select-none shadow-2xl"
+      class="max-h-[84vh] max-w-[92vw] w-auto h-auto object-contain rounded-2xl select-none shadow-2xl"
     />
-    <p id="lightbox-caption" class="text-sm font-medium text-white/90 text-center max-w-xl px-4"></p>
+    <p id="lightbox-caption" class="text-sm font-semibold text-white/95 text-center max-w-xl px-4"></p>
   </dialog>
 </Layout>
 
@@ -234,14 +236,8 @@ const artFilters = [
       artFilterBtns.forEach((b) => {
         const isSelected = b === btn;
         b.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-        b.classList.toggle('bg-ink', isSelected);
-        b.classList.toggle('text-white', isSelected);
-        b.classList.toggle('border-ink', isSelected);
-        b.classList.toggle('bg-paper-card', !isSelected);
-        b.classList.toggle('text-ink-muted', !isSelected);
-        b.classList.toggle('border-hairline-strong', !isSelected);
-        b.classList.toggle('hover:text-ink', !isSelected);
-        b.classList.toggle('hover:bg-paper-subtle', !isSelected);
+        b.classList.toggle('btn-sunny', isSelected);
+        b.classList.toggle('btn-paper', !isSelected);
       });
       layoutMasonry(true);
     });

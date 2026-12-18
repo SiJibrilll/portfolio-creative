@@ -8,14 +8,14 @@ const site = getSiteData();
 <dialog
   id="resume-dialog"
   aria-labelledby="resume-dialog-title"
-  class="w-[calc(100%-2rem)] max-w-lg rounded-2xl bg-paper-card text-ink border border-hairline plate-shadow p-0 overflow-hidden"
+  class="w-[calc(100%-2rem)] max-w-lg rounded-3xl bg-paper-card text-ink border border-hairline shadow-2xl p-0 overflow-hidden"
 >
-  <header class="flex items-start justify-between gap-4 px-6 py-5 border-b border-hairline bg-paper-subtle/60">
+  <header class="flex items-start justify-between gap-4 px-6 py-5 bg-sunny dot-grid-warm border-b border-hairline">
     <div>
-      <h2 id="resume-dialog-title" class="font-display text-xl font-bold tracking-[-0.02em] text-ink">
+      <h2 id="resume-dialog-title" class="font-display text-xl font-extrabold tracking-[-0.02em] text-ink">
         {site.resumeModal.title}
       </h2>
-      <p class="text-sm text-ink-muted mt-0.5">
+      <p class="text-sm font-medium text-ink/80 mt-0.5">
         {site.resumeModal.subtitle}
       </p>
     </div>
@@ -23,7 +23,7 @@ const site = getSiteData();
       type="button"
       id="close-resume-dialog"
       aria-label="Close dialog"
-      class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-paper-card text-ink-muted border border-hairline hover:text-ink hover:bg-paper-subtle transition-colors cursor-pointer shrink-0"
+      class="btn-tactile btn-paper w-9 h-9 p-0 shrink-0"
     >
       <Icon name="close" class="w-4 h-4" />
     </button>
@@ -33,7 +33,7 @@ const site = getSiteData();
     <p class="text-[15px] text-ink-muted leading-relaxed">
       {site.resumeModal.summary}
     </p>
-    <ul class="rounded-xl bg-paper-subtle/70 border border-hairline p-4 flex flex-col gap-2 text-sm text-ink">
+    <ul class="rounded-2xl bg-paper-warm/70 border border-hairline p-4 flex flex-col gap-2 text-sm text-ink">
       {site.resumeModal.details.map((line) => (
         <li class="leading-snug tabular-nums">{line}</li>
       ))}
@@ -43,7 +43,7 @@ const site = getSiteData();
   <footer class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 bg-paper border-t border-hairline">
     <a
       href={`mailto:${site.profile.email}`}
-      class="inline-flex items-center gap-2 text-sm font-semibold text-cobalt hover:underline"
+      class="inline-flex items-center gap-2 text-sm font-bold text-cobalt hover:underline"
     >
       <Icon name="mail" class="w-4 h-4" />
       <span>{site.profile.email}</span>
@@ -51,7 +51,7 @@ const site = getSiteData();
     <button
       type="button"
       id="done-resume-dialog"
-      class="px-5 py-2 rounded-full bg-ink text-white text-sm font-semibold hover:bg-cobalt transition-colors cursor-pointer"
+      class="btn-tactile btn-cobalt px-5 py-2 text-sm"
     >
       Done
     </button>

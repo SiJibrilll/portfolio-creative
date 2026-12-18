@@ -5,21 +5,21 @@ import { getSiteData } from '../lib/data';
 const site = getSiteData();
 ---
 
-<section class="bg-paper-subtle border-t border-hairline">
+<section class="bg-sunny dot-grid-warm border-t border-hairline">
   <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 md:py-20 flex flex-col md:flex-row md:items-center justify-between gap-8">
-    <div class="max-w-xl flex flex-col gap-2">
-      <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-ink">
+    <div class="max-w-xl flex flex-col gap-2.5">
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-ink">
         {site.contactCta.title}
       </h2>
-      <p class="text-base text-ink-muted leading-relaxed">
+      <p class="text-base text-ink/80 font-medium leading-relaxed">
         {site.contactCta.subtitle}
       </p>
     </div>
 
-    <div class="flex flex-wrap items-center gap-3 shrink-0">
+    <div class="flex flex-wrap items-center gap-3.5 shrink-0">
       <a
         href={`mailto:${site.profile.email}`}
-        class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-cobalt text-white font-semibold text-sm hover:bg-cobalt-hover transition-colors duration-150"
+        class="btn-tactile btn-cobalt px-6 py-3 text-sm"
       >
         <Icon name="mail" class="w-4 h-4" />
         <span>Email Me</span>
@@ -28,7 +28,7 @@ const site = getSiteData();
         href={site.profile.whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-paper-card text-moss border border-moss/25 font-semibold text-sm hover:bg-moss-tint transition-colors duration-150"
+        class="btn-tactile btn-clover px-6 py-3 text-sm"
       >
         <Icon name="chat" class="w-4 h-4" />
         <span>WhatsApp</span>

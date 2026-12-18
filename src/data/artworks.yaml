@@ -4,7 +4,7 @@
 # `aspect` uses CSS aspect-ratio format ("width / height") matching the image's actual dimensions.
 
 headline: "My gallery"
-subtitle: "From late night idea spikes to passionate projects, i prefer my slop human made."
+subtitle: "From late night sketches to passionate projects, i prefer my slop human made."
 
 artworks:
   - id: "untitled-195"

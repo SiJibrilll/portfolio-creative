@@ -18,7 +18,10 @@ const isPublishable = project.category === 'publishables';
 
 <article
   data-category={project.category}
-  class="project-card group h-full flex flex-col justify-between rounded-2xl bg-paper-card border border-hairline plate-shadow plate-shadow-hover overflow-hidden"
+  class:list={[
+    'project-card group h-full flex flex-col justify-between rounded-3xl overflow-hidden booklet-card',
+    isPublishable && 'booklet-card-moss',
+  ]}
 >
   <div class="flex flex-col">
     <a
@@ -26,8 +29,8 @@ const isPublishable = project.category === 'publishables';
       class:list={[
         'relative block overflow-hidden border-b border-hairline',
         isContained
-          ? 'aspect-[16/10] bg-paper-subtle flex items-center justify-center p-4'
-          : 'aspect-[16/10] bg-paper-subtle',
+          ? 'aspect-[16/10] bg-paper-warm dot-grid-warm flex items-center justify-center p-4'
+          : 'aspect-[16/10] bg-paper-warm',
       ]}
     >
       {coverAsset ? (
@@ -37,9 +40,9 @@ const isPublishable = project.category === 'publishables';
           widths={[480, 840]}
           sizes="(max-width: 768px) 100vw, 50vw"
           class:list={[
-            'block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]',
+            'block transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-[1.04]',
             isContained
-              ? 'h-full w-auto max-w-full object-contain rounded-lg shadow-sm'
+              ? 'h-full w-auto max-w-full object-contain rounded-xl shadow-md'
               : 'w-full h-full object-cover',
           ]}
         />
@@ -54,7 +57,7 @@ const isPublishable = project.category === 'publishables';
     <div class="p-6 flex flex-col gap-3">
       <div class="flex items-start justify-between gap-3">
         <div class="min-w-0">
-          <h3 class="font-display text-xl font-bold tracking-[-0.02em] text-ink leading-snug">
+          <h3 class="font-display text-xl sm:text-[1.35rem] font-extrabold tracking-[-0.02em] text-ink leading-snug">
             <a
               href={detailHref}
               class="hover:text-cobalt transition-colors duration-150"
@@ -62,17 +65,17 @@ const isPublishable = project.category === 'publishables';
               {project.title}
             </a>
           </h3>
-          <p class="text-xs font-mono text-ink-subtle mt-1">
+          <p class="text-xs font-medium text-ink-subtle mt-1">
             {project.subtitle}
           </p>
         </div>
 
         <span
           class:list={[
-            'shrink-0 px-2.5 py-1 rounded-full text-xs font-semibold',
+            'shrink-0 px-3 py-1 rounded-full text-xs font-bold',
             isPublishable
-              ? 'bg-moss-tint text-moss'
-              : 'bg-cobalt-tint text-cobalt',
+              ? 'bg-clover-soft text-clover-deep'
+              : 'bg-cobalt-soft text-cobalt',
           ]}
         >
           {project.specs.category}
@@ -85,12 +88,15 @@ const isPublishable = project.category === 'publishables';
     </div>
   </div>
 
-  <footer class="px-6 py-4 border-t border-hairline flex items-center justify-between gap-4 bg-paper/40">
+  <footer class="px-6 py-4 border-t border-hairline flex items-center justify-between gap-4 bg-paper/60">
     <a
       href={project.playUrl}
       target="_blank"
       rel="noopener noreferrer"
-      class="inline-flex items-center gap-1.5 text-sm font-semibold text-cobalt hover:text-cobalt-hover transition-colors"
+      class:list={[
+        'btn-tactile px-4 py-2 text-xs sm:text-sm',
+        isPublishable ? 'btn-clover' : 'btn-cobalt',
+      ]}
     >
       <Icon name={isPublishable ? 'description' : 'play_arrow'} class="w-4 h-4" />
       <span>{project.ctaLabel}</span>
@@ -98,10 +104,10 @@ const isPublishable = project.category === 'publishables';
 
     <a
       href={detailHref}
-      class="ink-link text-sm font-medium text-ink-muted hover:text-ink transition-colors"
+      class="ink-link text-sm font-bold text-ink-muted hover:text-cobalt transition-colors"
     >
-      <span>Details</span>
-      <Icon name="arrow_forward" class="w-3.5 h-3.5" />
+      <span>Open Entry</span>
+      <Icon name="arrow_forward" class="w-4 h-4" />
     </a>
   </footer>
 </article>

@@ -47,158 +47,163 @@ const resolvedScreenshots = await Promise.all(
   description={project.summary}
   activeNav="projects"
 >
-  <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-16">
-    <!-- Top Back Bar -->
-    <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
-      <a
-        href={url('/#showcase')}
-        class="ink-link text-sm font-medium text-ink-muted hover:text-ink"
-      >
-        <Icon name="arrow_back" class="w-4 h-4" />
-        <span>Back to Projects</span>
-      </a>
+  <!-- Color-Blocked Project Cover Band (Cobalt for Games, Clover for Publishables) -->
+  <section
+    class:list={[
+      'dot-grid-cobalt text-white border-b border-ink/10',
+      isPublishable ? 'bg-clover' : 'bg-cobalt',
+    ]}
+  >
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-14 md:pb-18">
+      <!-- Top Back Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <a
+          href={url('/#showcase')}
+          class="btn-tactile btn-paper px-4 py-2 text-xs sm:text-sm"
+        >
+          <Icon name="arrow_back" class="w-4 h-4" />
+          <span>Back to Projects</span>
+        </a>
 
-      <span
-        class:list={[
-          'px-3 py-1 rounded-full text-xs font-semibold',
-          isPublishable
-            ? 'bg-moss-tint text-moss'
-            : 'bg-cobalt-tint text-cobalt',
-        ]}
-      >
-        {project.specs.category}
-      </span>
-    </div>
-
-    <!-- Hero Split: Key Poster + Project Overview -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-      <!-- Left: Key Poster Plate (7 cols) -->
-      <div class="lg:col-span-7 rounded-2xl overflow-hidden bg-paper-card border border-hairline plate-shadow">
-        {posterAsset ? (
-          <Image
-            src={posterAsset}
-            alt={project.posterAlt}
-            widths={[640, 1200]}
-            sizes="(max-width: 1024px) 100vw, 58vw"
-            loading="eager"
-            fetchpriority="high"
-            class="w-full h-auto block"
-          />
-        ) : (
-          <div class="w-full aspect-video bg-paper-subtle flex flex-col items-center justify-center gap-2 text-center p-10 text-ink-subtle">
-            <Icon name="videogame_asset" class="w-10 h-10 text-cobalt" />
-            <span class="font-display font-bold text-ink">{project.title}</span>
-          </div>
-        )}
+        <span class="px-3.5 py-1.5 rounded-full bg-white/15 text-white text-xs font-bold backdrop-blur-xs">
+          {project.specs.category}
+        </span>
       </div>
 
-      <!-- Right: Overview, CTA & Specs (5 cols) -->
-      <aside class="lg:col-span-5 flex flex-col gap-7">
-        <div class="flex flex-col gap-4">
-          <div>
-            <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-ink leading-tight">
-              {project.title}
-            </h1>
-            <p class="text-sm font-mono text-ink-subtle mt-1.5">
-              {project.detailSubtitle}
+      <!-- Hero Split: Key Poster + Overview -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Left: Key Poster Plate (7 cols) -->
+        <div class="lg:col-span-7 rounded-3xl overflow-hidden bg-paper-card p-2.5 shadow-[0_10px_0_rgba(14,22,50,0.28),0_24px_44px_-14px_rgba(10,18,40,0.4)]">
+          {posterAsset ? (
+            <Image
+              src={posterAsset}
+              alt={project.posterAlt}
+              widths={[640, 1200]}
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              loading="eager"
+              fetchpriority="high"
+              class="w-full h-auto block rounded-2xl"
+            />
+          ) : (
+            <div class="w-full aspect-video rounded-2xl bg-paper-warm flex flex-col items-center justify-center gap-2 text-center p-10 text-ink-subtle">
+              <Icon name="videogame_asset" class="w-10 h-10 text-cobalt" />
+              <span class="font-display font-bold text-ink">{project.title}</span>
+            </div>
+          )}
+        </div>
+
+        <!-- Right: Overview, CTA & Specs (5 cols) -->
+        <aside class="lg:col-span-5 flex flex-col gap-6">
+          <div class="flex flex-col gap-4">
+            <div>
+              <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-white leading-tight">
+                {project.title}
+              </h1>
+              <p class="text-sm font-medium text-white/80 mt-1.5">
+                {project.detailSubtitle}
+              </p>
+            </div>
+
+            <p class="text-base sm:text-[17px] text-white font-semibold leading-relaxed">
+              {project.summary}
             </p>
+
+            <p class="text-[15px] text-white/85 leading-relaxed">
+              {project.description}
+            </p>
+
+            <div class="pt-2">
+              <a
+                href={project.playUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-tactile btn-sunny w-full sm:w-auto px-6 py-3 text-sm"
+              >
+                <Icon name={isPublishable ? 'description' : 'stadia_controller'} class="w-4 h-4" />
+                <span>{project.detailCtaLabel}</span>
+                <Icon name="open_in_new" class="w-3.5 h-3.5 opacity-80" />
+              </a>
+            </div>
           </div>
 
-          <p class="text-base sm:text-[17px] text-ink font-medium leading-relaxed">
-            {project.summary}
-          </p>
-
-          <p class="text-[15px] text-ink-muted leading-relaxed">
-            {project.description}
-          </p>
-
-          <div class="pt-2">
-            <a
-              href={project.playUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class:list={[
-                'w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full font-semibold text-sm transition-all duration-150',
-                isPublishable
-                  ? 'bg-cobalt text-white hover:bg-cobalt-hover'
-                  : 'bg-marigold text-ink hover:brightness-95 font-bold',
-              ]}
-            >
-              <Icon name={isPublishable ? 'description' : 'stadia_controller'} class="w-4 h-4" />
-              <span>{project.detailCtaLabel}</span>
-              <Icon name="open_in_new" class="w-3.5 h-3.5 opacity-80" />
-            </a>
+          <!-- Booklet Specs Card -->
+          <div class="rounded-3xl bg-paper-card text-ink p-6 shadow-[0_6px_0_rgba(14,22,50,0.22)] flex flex-col gap-3">
+            <h2 class="font-display text-base font-extrabold text-ink">Field Specs</h2>
+            <dl class="flex flex-col divide-y divide-hairline text-sm">
+              {specRows.map((row) => (
+                <div class="flex items-center justify-between gap-4 py-2.5">
+                  <dt class="text-ink-muted">{row.label}</dt>
+                  <dd class="font-bold text-ink text-right">{row.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-        </div>
-
-        <!-- Specs Table -->
-        <div class="rounded-2xl bg-paper-card border border-hairline p-6 flex flex-col gap-3">
-          <h2 class="font-display text-base font-bold text-ink">Project Specs</h2>
-          <dl class="flex flex-col divide-y divide-hairline text-sm">
-            {specRows.map((row) => (
-              <div class="flex items-center justify-between gap-4 py-2.5">
-                <dt class="text-ink-muted">{row.label}</dt>
-                <dd class="font-medium text-ink text-right">{row.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </aside>
+        </aside>
+      </div>
     </div>
   </section>
 
   <!-- Project Screenshots -->
-  <section id="screenshots" class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 pb-20 border-t border-hairline">
-    <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
-      <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] text-ink">
-        Project <span class="text-cobalt">Screenshots</span>
-      </h2>
-      <span class="text-xs font-mono text-ink-subtle">Click any image to zoom</span>
-    </div>
+  <section id="screenshots" class="bg-paper dot-grid-paper">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 md:py-18">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] text-ink">
+          Project <span class="text-cobalt">Screenshots</span>
+        </h2>
+        <span class="text-xs font-medium text-ink-subtle">Click any image to zoom</span>
+      </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {resolvedScreenshots.map(({ shot, asset, fullSrc }) => {
-        const shotContained = shot.fit === 'contain';
-        return asset && fullSrc ? (
-          <figure class="flex flex-col gap-2">
-            <button
-              type="button"
-              data-shot-src={fullSrc}
-              data-shot-alt={`${project.title} — ${shot.label}`}
-              data-shot-label={shot.label}
-              aria-label={`Zoom screenshot: ${shot.label}`}
-              class:list={[
-                'shot-trigger group relative block w-full rounded-xl overflow-hidden border border-hairline plate-shadow-hover cursor-zoom-in',
-                shotContained
-                  ? 'aspect-video bg-paper-subtle flex items-center justify-center p-2'
-                  : 'bg-paper-subtle aspect-video',
-              ]}
-            >
-              <Image
-                src={asset}
-                alt={`${project.title} — ${shot.label}`}
-                widths={[480, 900]}
-                sizes="(max-width: 768px) 100vw, 33vw"
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {resolvedScreenshots.map(({ shot, asset, fullSrc }) => {
+          const shotContained = shot.fit === 'contain';
+          return asset && fullSrc ? (
+            <figure class="flex flex-col gap-2">
+              <button
+                type="button"
+                data-shot-src={fullSrc}
+                data-shot-alt={`${project.title} — ${shot.label}`}
+                data-shot-label={shot.label}
+                aria-label={`Zoom screenshot: ${shot.label}`}
                 class:list={[
-                  'block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]',
-                  shotContained ? 'h-full w-auto max-w-full object-contain rounded' : 'w-full h-full object-cover',
+                  'shot-trigger booklet-card group relative block w-full rounded-2xl overflow-hidden p-1.5 cursor-zoom-in',
+                  shotContained
+                    ? 'aspect-video flex items-center justify-center'
+                    : 'aspect-video',
                 ]}
-              />
-              <span class="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center justify-center w-8 h-8 rounded-full bg-paper-card/90 text-ink border border-hairline opacity-0 transition-opacity duration-200 group-hover:opacity-100 shadow-sm">
-                <Icon name="zoom_in" class="w-4 h-4" />
-              </span>
-            </button>
-            <figcaption class="text-xs font-mono text-ink-subtle px-0.5">
-              {shot.label}
-            </figcaption>
-          </figure>
-        ) : (
-          <div class="w-full aspect-video rounded-xl border border-dashed border-hairline-strong bg-paper-subtle flex flex-col items-center justify-center gap-2 text-center p-6 text-ink-subtle">
-            <Icon name="add_photo_alternate" class="w-7 h-7" />
-            <span class="text-xs font-mono">{shot.label}</span>
-          </div>
-        );
-      })}
+              >
+                <div
+                  class:list={[
+                    'w-full h-full rounded-xl overflow-hidden bg-paper-warm',
+                    shotContained && 'flex items-center justify-center p-1.5',
+                  ]}
+                >
+                  <Image
+                    src={asset}
+                    alt={`${project.title} — ${shot.label}`}
+                    widths={[480, 900]}
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    class:list={[
+                      'block transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-[1.03]',
+                      shotContained ? 'h-full w-auto max-w-full object-contain rounded' : 'w-full h-full object-cover',
+                    ]}
+                  />
+                </div>
+                <span class="pointer-events-none absolute bottom-3.5 right-3.5 inline-flex items-center justify-center w-8 h-8 rounded-full bg-sunny text-ink shadow-[0_2px_0_#D49B00] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                  <Icon name="zoom_in" class="w-4 h-4" />
+                </span>
+              </button>
+              <figcaption class="text-xs font-medium text-ink-subtle px-1">
+                {shot.label}
+              </figcaption>
+            </figure>
+          ) : (
+            <div class="w-full aspect-video rounded-2xl border border-dashed border-hairline-strong bg-paper-warm flex flex-col items-center justify-center gap-2 text-center p-6 text-ink-subtle">
+              <Icon name="add_photo_alternate" class="w-7 h-7" />
+              <span class="text-xs font-medium">{shot.label}</span>
+            </div>
+          );
+        })}
+      </div>
     </div>
   </section>
 
@@ -212,7 +217,7 @@ const resolvedScreenshots = await Promise.all(
       type="button"
       id="close-shot-lightbox"
       aria-label="Close screenshot preview"
-      class="fixed top-4 right-4 sm:top-6 sm:right-6 z-10 inline-flex items-center justify-center w-10 h-10 rounded-full bg-ink/80 text-white border border-white/20 hover:bg-ink transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      class="fixed top-4 right-4 sm:top-6 sm:right-6 z-10 inline-flex items-center justify-center w-10 h-10 rounded-full bg-ink/85 text-white border border-white/25 hover:bg-ink transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
     >
       <Icon name="close" class="w-5 h-5" />
     </button>
@@ -221,9 +226,9 @@ const resolvedScreenshots = await Promise.all(
       id="shot-lightbox-image"
       src=""
       alt=""
-      class="max-h-[84vh] max-w-[92vw] w-auto h-auto object-contain rounded-xl select-none shadow-2xl"
+      class="max-h-[84vh] max-w-[92vw] w-auto h-auto object-contain rounded-2xl select-none shadow-2xl"
     />
-    <p id="shot-lightbox-caption" class="text-sm font-medium text-white/90 text-center max-w-xl px-4"></p>
+    <p id="shot-lightbox-caption" class="text-sm font-semibold text-white/95 text-center max-w-xl px-4"></p>
   </dialog>
 </Layout>
 
