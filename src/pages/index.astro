@@ -50,17 +50,21 @@ const printTilts = ['md:-rotate-1', 'md:rotate-1', 'md:-rotate-1'];
           <!-- Creator Passport Chip -->
           <a
             href={url('/profile')}
-            class="group inline-flex items-center gap-3.5 py-2 pr-5 pl-2 rounded-full bg-paper-card border border-ink/10 shadow-[0_3px_0_rgba(20,27,45,0.1)] w-fit transition-transform duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5"
+            class="group inline-flex items-center gap-3.5 py-2 pr-5 pl-2 rounded-full bg-paper-card border border-ink/10 shadow-[0_3px_0_rgba(20,27,45,0.1)] w-fit transition-[transform,box-shadow] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 active:translate-y-0 active:shadow-[0_2px_0_rgba(20,27,45,0.1)] active:duration-100"
           >
             {avatarAsset ? (
-              <Image
-                src={avatarAsset}
-                alt={site.profile.fullName}
-                widths={[96, 160]}
-                sizes="48px"
-                loading="eager"
-                class="w-11 h-11 rounded-full object-cover border border-hairline shrink-0"
-              />
+              <span class="img-frame w-11 h-11 rounded-full border border-hairline shrink-0 block">
+                <Image
+                  src={avatarAsset}
+                  alt={site.profile.fullName}
+                  widths={[96, 160]}
+                  sizes="48px"
+                  loading="eager"
+                  decoding="async"
+                  data-smooth-img
+                  class="w-full h-full object-cover block"
+                />
+              </span>
             ) : (
               <span class="w-11 h-11 rounded-full bg-cobalt-soft text-cobalt inline-flex items-center justify-center shrink-0">
                 <Icon name="person" class="w-5 h-5" />
@@ -91,10 +95,10 @@ const printTilts = ['md:-rotate-1', 'md:rotate-1', 'md:-rotate-1'];
 
         <!-- Right: Featured Playable Build Plate (7 cols) -->
         {featuredProject && (
-          <article class="lg:col-span-7 rounded-3xl bg-paper-card border border-ink/10 shadow-[0_8px_0_rgba(180,126,0,0.28),0_22px_40px_-14px_rgba(20,27,45,0.2)] overflow-hidden">
+          <article class="lg:col-span-7 rounded-3xl bg-paper-card border border-ink/10 shadow-[0_8px_0_rgba(180,126,0,0.28),0_22px_40px_-14px_rgba(20,27,45,0.2)] overflow-hidden transition-[transform,box-shadow] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] has-[a:not(.btn-tactile):active]:translate-y-[1px] has-[a:not(.btn-tactile):active]:scale-[0.998] has-[a:not(.btn-tactile):active]:shadow-[0_6px_0_rgba(180,126,0,0.26),0_16px_32px_-14px_rgba(20,27,45,0.2)] has-[a:not(.btn-tactile):active]:duration-100">
             <a
               href={url(`/projects/${featuredProject.slug}`)}
-              class="group block relative overflow-hidden bg-paper-warm border-b border-hairline"
+              class="img-frame group block relative overflow-hidden bg-paper-warm border-b border-hairline aspect-[16/10]"
             >
               {featuredPoster ? (
                 <Image
@@ -103,8 +107,10 @@ const printTilts = ['md:-rotate-1', 'md:rotate-1', 'md:-rotate-1'];
                   widths={[640, 1100]}
                   sizes="(max-width: 1024px) 100vw, 58vw"
                   loading="eager"
+                  decoding="async"
                   fetchpriority="high"
-                  class="w-full aspect-[16/10] object-cover block"
+                  data-smooth-img
+                  class="w-full h-full object-cover block"
                 />
               ) : (
                 <div class="w-full aspect-[16/10] flex flex-col items-center justify-center gap-2 text-ink-subtle p-8">
@@ -237,7 +243,7 @@ const printTilts = ['md:-rotate-1', 'md:rotate-1', 'md:-rotate-1'];
             Newest <span class="text-sunny">Artworks</span>
           </h2>
           <p class="text-base text-white/85 max-w-prose">
-            Character designs, illustrations, and 3D studies.
+            Character designs, illustrations, and 3D renders.
           </p>
         </div>
 
@@ -262,14 +268,17 @@ const printTilts = ['md:-rotate-1', 'md:rotate-1', 'md:-rotate-1'];
                 tilt,
               ]}
             >
-              <div class="rounded-xl overflow-hidden bg-paper-warm">
+              <div class="img-frame rounded-xl overflow-hidden bg-paper-warm aspect-[4/5]">
                 {asset ? (
                   <Image
                     src={asset}
                     alt={art.alt}
                     widths={[420, 760]}
                     sizes="(max-width: 640px) 100vw, 33vw"
-                    class="w-full aspect-[4/5] object-cover block"
+                    loading="lazy"
+                    decoding="async"
+                    data-smooth-img
+                    class="w-full h-full object-cover block"
                   />
                 ) : (
                   <div class="w-full aspect-[4/5] bg-paper-warm flex flex-col items-center justify-center gap-2 text-ink-subtle p-6">

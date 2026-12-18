@@ -41,6 +41,47 @@ const {
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script is:inline>
+      (function () {
+        document.documentElement.classList.add('js');
+
+        function markImage(img, ok) {
+          img.setAttribute(ok ? 'data-loaded' : 'data-error', 'true');
+          var frame = img.closest('.img-frame');
+          if (frame) frame.setAttribute('data-loaded', 'true');
+        }
+
+        document.addEventListener(
+          'load',
+          function (event) {
+            var target = event.target;
+            if (target && target.tagName === 'IMG' && target.hasAttribute('data-smooth-img')) {
+              markImage(target, true);
+            }
+          },
+          true
+        );
+
+        document.addEventListener(
+          'error',
+          function (event) {
+            var target = event.target;
+            if (target && target.tagName === 'IMG' && target.hasAttribute('data-smooth-img')) {
+              markImage(target, false);
+            }
+          },
+          true
+        );
+
+        document.addEventListener('DOMContentLoaded', function () {
+          document.querySelectorAll('img[data-smooth-img]').forEach(function (img) {
+            if (img.complete) {
+              markImage(img, img.naturalWidth > 0);
+            }
+          });
+        });
+      })();
+    </script>
   </head>
   <body class="bg-paper text-ink font-body antialiased">
     <a

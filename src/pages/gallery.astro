@@ -2,6 +2,7 @@
 import { getImage, Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
+import Lightbox from '../components/Lightbox.astro';
 import { getArtworksData, getSiteData } from '../lib/data';
 import { resolveAsset } from '../lib/assets';
 import { url } from '../lib/url';
@@ -111,7 +112,7 @@ const artFilters = [
                 data-lightbox-title={art.title}
                 aria-label={`Zoom artwork: ${art.title}`}
               >
-                <div class="w-full h-full rounded-xl overflow-hidden bg-paper-warm">
+                <div class="img-frame w-full h-full rounded-xl overflow-hidden bg-paper-warm">
                   <Image
                     src={asset}
                     alt={art.alt}
@@ -119,6 +120,7 @@ const artFilters = [
                     sizes="(max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
                     loading={index < 4 ? 'eager' : 'lazy'}
                     decoding="async"
+                    data-smooth-img
                     class="w-full h-full object-cover block"
                   />
                 </div>
@@ -145,28 +147,12 @@ const artFilters = [
   </section>
 
   <!-- Click-to-Zoom Lightbox Dialog -->
-  <dialog
+  <Lightbox
     id="artwork-lightbox"
-    aria-label="Artwork preview"
-    class="lightbox-dialog open:flex flex-col items-center justify-center gap-4 w-screen h-screen max-w-none max-h-none bg-transparent border-0 p-4 sm:p-8 overflow-hidden"
-  >
-    <button
-      type="button"
-      id="close-lightbox"
-      aria-label="Close lightbox"
-      class="fixed top-4 right-4 sm:top-6 sm:right-6 z-10 inline-flex items-center justify-center w-10 h-10 rounded-full bg-ink/85 text-white border border-white/25 hover:bg-ink transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-    >
-      <Icon name="close" class="w-5 h-5" />
-    </button>
-
-    <img
-      id="lightbox-image"
-      src=""
-      alt=""
-      class="max-h-[84vh] max-w-[92vw] w-auto h-auto object-contain rounded-2xl select-none shadow-2xl"
-    />
-    <p id="lightbox-caption" class="text-sm font-semibold text-white/95 text-center max-w-xl px-4"></p>
-  </dialog>
+    ariaLabel="Artwork preview"
+    closeLabel="Close lightbox"
+    triggerSelector=".lightbox-trigger"
+  />
 </Layout>
 
 <script>
@@ -241,36 +227,5 @@ const artFilters = [
       });
       layoutMasonry(true);
     });
-  });
-
-  // Lightbox
-  const lightbox = document.getElementById('artwork-lightbox') as HTMLDialogElement | null;
-  const lightboxImg = document.getElementById('lightbox-image') as HTMLImageElement | null;
-  const lightboxCaption = document.getElementById('lightbox-caption');
-  const closeLightbox = document.getElementById('close-lightbox');
-
-  document.addEventListener('click', (event) => {
-    const trigger = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>('.lightbox-trigger');
-    if (!trigger) return;
-    const src = trigger.dataset.lightboxSrc ?? '';
-    const alt = trigger.dataset.lightboxAlt ?? '';
-    const title = trigger.dataset.lightboxTitle ?? '';
-
-    if (lightboxImg) {
-      lightboxImg.src = src;
-      lightboxImg.alt = alt;
-    }
-    if (lightboxCaption) {
-      lightboxCaption.textContent = title;
-    }
-    lightbox?.showModal();
-  });
-
-  closeLightbox?.addEventListener('click', () => lightbox?.close());
-
-  lightbox?.addEventListener('click', (event) => {
-    if (event.target === lightbox) {
-      lightbox.close();
-    }
   });
 </script>

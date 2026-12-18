@@ -12,18 +12,18 @@ const site = getSiteData();
 
 const navLinkClass = (isActive: boolean) =>
   isActive
-    ? 'px-3.5 py-1.5 rounded-full bg-cobalt-soft text-cobalt text-[15px] font-bold transition-colors duration-150'
-    : 'px-3.5 py-1.5 rounded-full text-ink-muted hover:text-ink hover:bg-paper-warm text-[15px] font-semibold transition-colors duration-150';
+    ? 'px-3.5 py-1.5 rounded-full bg-cobalt-soft text-cobalt text-[15px] font-bold transition-[color,background-color,transform] duration-150 active:scale-[0.98]'
+    : 'px-3.5 py-1.5 rounded-full text-ink-muted hover:text-ink hover:bg-paper-warm text-[15px] font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.98]';
 
 const mobileLinkClass = (isActive: boolean) =>
   isActive
-    ? 'flex items-center justify-between px-4 py-2.5 rounded-xl bg-cobalt-soft text-cobalt font-bold text-[15px]'
-    : 'flex items-center justify-between px-4 py-2.5 rounded-xl bg-paper-card text-ink hover:bg-paper-warm font-semibold text-[15px] border border-hairline transition-colors duration-150';
+    ? 'flex items-center justify-between px-4 py-2.5 rounded-xl bg-cobalt-soft text-cobalt font-bold text-[15px] transition-transform duration-150 active:scale-[0.99]'
+    : 'flex items-center justify-between px-4 py-2.5 rounded-xl bg-paper-card text-ink hover:bg-paper-warm font-semibold text-[15px] border border-hairline transition-[color,background-color,transform] duration-150 active:scale-[0.99]';
 ---
 
 <header class="sticky top-0 z-40 bg-paper/94 backdrop-blur-md border-b border-hairline">
   <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-    <a href={url('/')} class="inline-flex items-center gap-2.5 group min-w-0">
+    <a href={url('/')} class="inline-flex items-center gap-2.5 group min-w-0 transition-transform duration-150 active:scale-[0.99]">
       <img
         src={url('/favicon.png')}
         alt=""
@@ -49,7 +49,7 @@ const mobileLinkClass = (isActive: boolean) =>
         href={site.profile.itchUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-ink-muted hover:text-ink hover:bg-paper-warm text-[15px] font-semibold transition-colors duration-150"
+        class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-ink-muted hover:text-ink hover:bg-paper-warm text-[15px] font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.98]"
       >
         <span>itch.io</span>
         <Icon name="open_in_new" class="w-3.5 h-3.5 opacity-60" />

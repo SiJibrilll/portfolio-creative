@@ -1,0 +1,228 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  id: string;
+  ariaLabel?: string;
+  closeLabel?: string;
+  triggerSelector?: string;
+}
+
+const {
+  id,
+  ariaLabel = 'Image preview',
+  closeLabel = 'Close preview',
+  triggerSelector = '.lightbox-trigger',
+} = Astro.props;
+---
+
+<dialog
+  id={id}
+  data-lightbox-dialog
+  data-trigger-selector={triggerSelector}
+  aria-label={ariaLabel}
+  class="lightbox-dialog open:flex flex-col items-center justify-center gap-4 w-screen h-screen max-w-none max-h-none bg-transparent border-0 p-4 sm:p-8 overflow-hidden"
+>
+  <button
+    type="button"
+    data-lightbox-close
+    aria-label={closeLabel}
+    class="fixed top-4 right-4 sm:top-6 sm:right-6 z-10 inline-flex items-center justify-center w-10 h-10 rounded-full bg-ink/85 text-white border border-white/25 hover:bg-ink active:scale-95 transition-[background-color,transform] duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+  >
+    <Icon name="close" class="w-5 h-5" />
+  </button>
+
+  <div
+    data-lightbox-stage
+    class="relative flex items-center justify-center min-h-[140px] min-w-[180px] max-h-[84vh] max-w-[92vw]"
+  >
+    <div
+      data-lightbox-loader
+      role="status"
+      aria-live="polite"
+      hidden
+      class="inline-flex items-center justify-center p-3 rounded-full bg-ink/80 border border-white/20 shadow-lg"
+    >
+      <span
+        class="w-6 h-6 rounded-full border-2 border-white/30 border-t-sunny animate-spin"
+        aria-hidden="true"
+      ></span>
+      <span class="sr-only">Loading image</span>
+    </div>
+
+    <div
+      data-lightbox-error
+      role="alert"
+      hidden
+      class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-ink/85 text-white/90 border border-white/20 text-sm font-semibold"
+    >
+      <Icon name="info" class="w-4 h-4 text-coral" />
+      <span>Could not load image.</span>
+    </div>
+
+    <img
+      data-lightbox-image
+      alt=""
+      hidden
+      class="max-h-[84vh] max-w-[92vw] w-auto h-auto object-contain rounded-2xl select-none shadow-2xl opacity-0 scale-[0.97] translate-y-1.5 transition-[opacity,transform] duration-220 ease-[cubic-bezier(0.22,1,0.36,1)]"
+    />
+  </div>
+
+  <p
+    data-lightbox-caption
+    hidden
+    class="text-sm font-semibold text-white/95 text-center max-w-xl px-4 opacity-0 transition-opacity duration-200"
+  ></p>
+</dialog>
+
+<script>
+  document.querySelectorAll<HTMLDialogElement>('dialog[data-lightbox-dialog]').forEach((dialog) => {
+    if (dialog.dataset.bound === 'true') return;
+    dialog.dataset.bound = 'true';
+
+    const triggerSelector = dialog.dataset.triggerSelector ?? '.lightbox-trigger';
+    const stage = dialog.querySelector<HTMLElement>('[data-lightbox-stage]');
+    const img = dialog.querySelector<HTMLImageElement>('[data-lightbox-image]');
+    const loader = dialog.querySelector<HTMLElement>('[data-lightbox-loader]');
+    const errorBox = dialog.querySelector<HTMLElement>('[data-lightbox-error]');
+    const caption = dialog.querySelector<HTMLElement>('[data-lightbox-caption]');
+    const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-lightbox-close]');
+
+    const LOADER_DELAY_MS = 260;
+    const HIDDEN_IMG_CLASSES = ['opacity-0', 'scale-[0.97]', 'translate-y-1.5'];
+    const VISIBLE_IMG_CLASSES = ['opacity-100', 'scale-100', 'translate-y-0'];
+    let activeRequestId = 0;
+    let loaderTimer: number | null = null;
+
+    function clearLoaderTimer() {
+      if (loaderTimer !== null) {
+        window.clearTimeout(loaderTimer);
+        loaderTimer = null;
+      }
+    }
+
+    function resetLightbox() {
+      activeRequestId += 1;
+      clearLoaderTimer();
+      if (img) {
+        img.hidden = true;
+        img.classList.remove(...VISIBLE_IMG_CLASSES);
+        img.classList.add(...HIDDEN_IMG_CLASSES);
+        img.removeAttribute('src');
+        img.alt = '';
+      }
+      if (caption) {
+        caption.hidden = true;
+        caption.classList.remove('opacity-100');
+        caption.classList.add('opacity-0');
+        caption.textContent = '';
+      }
+      if (loader) loader.hidden = true;
+      if (errorBox) errorBox.hidden = true;
+    }
+
+    document.addEventListener('click', (event) => {
+      const trigger = (event.target as HTMLElement | null)?.closest<HTMLElement>(triggerSelector);
+      if (!trigger) return;
+
+      const src = trigger.dataset.lightboxSrc ?? '';
+      const alt = trigger.dataset.lightboxAlt ?? '';
+      const title = trigger.dataset.lightboxTitle ?? '';
+      if (!src) return;
+
+      resetLightbox();
+      const requestId = activeRequestId;
+
+      const preloader = new Image();
+      preloader.decoding = 'async';
+      preloader.src = src;
+
+      // Cached image: mount visible before showModal() so it rides the dialog's own pop-up cleanly
+      if (preloader.complete && preloader.naturalWidth > 0 && img) {
+        img.src = src;
+        img.alt = alt;
+        img.classList.remove(...HIDDEN_IMG_CLASSES);
+        img.classList.add(...VISIBLE_IMG_CLASSES);
+        img.hidden = false;
+        if (caption && title) {
+          caption.textContent = title;
+          caption.classList.remove('opacity-0');
+          caption.classList.add('opacity-100');
+          caption.hidden = false;
+        }
+        if (!dialog.open) {
+          dialog.showModal();
+        }
+        return;
+      }
+
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+
+      const reveal = () => {
+        if (requestId !== activeRequestId || !dialog.open || !img) return;
+        clearLoaderTimer();
+        img.src = src;
+        img.alt = alt;
+        if (loader) loader.hidden = true;
+        if (errorBox) errorBox.hidden = true;
+        img.classList.remove(...VISIBLE_IMG_CLASSES);
+        img.classList.add(...HIDDEN_IMG_CLASSES);
+        img.hidden = false;
+        if (caption && title) {
+          caption.textContent = title;
+          caption.classList.remove('opacity-100');
+          caption.classList.add('opacity-0');
+          caption.hidden = false;
+        }
+        // Force a layout commit at the hidden/scaled pose so the pop-up transition always runs
+        void img.offsetWidth;
+        requestAnimationFrame(() => {
+          if (requestId === activeRequestId) {
+            img.classList.remove(...HIDDEN_IMG_CLASSES);
+            img.classList.add(...VISIBLE_IMG_CLASSES);
+            if (caption && title) {
+              caption.classList.remove('opacity-0');
+              caption.classList.add('opacity-100');
+            }
+          }
+        });
+      };
+
+      const fail = () => {
+        if (requestId !== activeRequestId || !dialog.open) return;
+        clearLoaderTimer();
+        if (loader) loader.hidden = true;
+        if (img) img.hidden = true;
+        if (errorBox) errorBox.hidden = false;
+      };
+
+      loaderTimer = window.setTimeout(() => {
+        loaderTimer = null;
+        if (requestId === activeRequestId && dialog.open && loader) {
+          loader.hidden = false;
+        }
+      }, LOADER_DELAY_MS);
+
+      preloader.onload = () => {
+        if (typeof preloader.decode === 'function') {
+          preloader.decode().then(reveal, reveal);
+        } else {
+          reveal();
+        }
+      };
+      preloader.onerror = fail;
+    });
+
+    closeBtn?.addEventListener('click', () => dialog.close());
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog || event.target === stage) {
+        dialog.close();
+      }
+    });
+
+    dialog.addEventListener('close', resetLightbox);
+  });
+</script>

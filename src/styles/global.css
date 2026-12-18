@@ -116,7 +116,8 @@
 }
 
 .btn-tactile:active {
-  transform: translateY(2px);
+  transform: translateY(1px);
+  transition-duration: 110ms;
 }
 
 .btn-cobalt {
@@ -202,6 +203,18 @@
     0 22px 38px -14px rgba(20, 27, 45, 0.18);
 }
 
+/* Subtle pressed state for interactive booklet cards & project cards */
+button.booklet-card:active,
+a.booklet-card:active,
+.booklet-card-interactive:active,
+.project-card.booklet-card:has(a:not(.btn-tactile):active) {
+  transform: translateY(-1px) scale(0.996);
+  box-shadow:
+    0 4px 0 rgba(20, 27, 45, 0.08),
+    0 12px 24px -14px rgba(20, 27, 45, 0.15);
+  transition-duration: 120ms;
+}
+
 /* Sketchbook Print Plate (playful subtle tilt that straightens on hover) */
 .sketch-print {
   transition:
@@ -219,12 +232,78 @@
     0 26px 44px -12px rgba(10, 22, 60, 0.42);
 }
 
+.sketch-print:active {
+  transform: rotate(0deg) translateY(-2px) scale(0.994);
+  box-shadow:
+    0 5px 0 rgba(19, 52, 150, 0.3),
+    0 14px 26px -12px rgba(10, 22, 60, 0.36);
+  transition-duration: 120ms;
+}
+
 /* Editorial Link Underline */
 .ink-link {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  transition: opacity 120ms ease;
+}
+
+.ink-link:active {
+  opacity: 0.75;
+}
+
+/* Smooth Image Loading & Warm Booklet Shimmer (prevents raw alt-text flash while loading) */
+.img-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-paper-warm);
+}
+
+html.js .img-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.58) 50%,
+    transparent 75%
+  );
+  background-size: 220% 100%;
+  animation: booklet-shimmer 1.4s ease-in-out infinite;
+  transition: opacity 280ms ease;
+}
+
+html.js .img-frame[data-loaded="true"]::before {
+  opacity: 0;
+  animation: none;
+}
+
+html.js img[data-smooth-img] {
+  opacity: 0;
+  color: transparent;
+  transition: opacity 320ms var(--ease-out-expo);
+}
+
+html.js img[data-smooth-img][data-loaded="true"] {
+  opacity: 1;
+}
+
+html.js img[data-smooth-img][data-error="true"] {
+  opacity: 1;
+  color: var(--color-ink-subtle);
+}
+
+@keyframes booklet-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
 }
 
 .ink-link::after {

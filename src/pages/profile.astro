@@ -31,14 +31,18 @@ const avatarAsset = resolveAsset(site.intro.avatar);
         <div class="lg:col-span-4">
           <div class="rounded-3xl overflow-hidden bg-paper-card p-2.5 border border-ink/10 shadow-[0_8px_0_rgba(180,126,0,0.28),0_20px_36px_-14px_rgba(20,27,45,0.2)]">
             {avatarAsset ? (
-              <Image
-                src={avatarAsset}
-                alt={site.profile.fullName}
-                widths={[480, 800]}
-                sizes="(max-width: 1024px) 100vw, 35vw"
-                loading="eager"
-                class="w-full aspect-square object-cover rounded-2xl block"
-              />
+              <div class="img-frame w-full aspect-square rounded-2xl">
+                <Image
+                  src={avatarAsset}
+                  alt={site.profile.fullName}
+                  widths={[480, 800]}
+                  sizes="(max-width: 1024px) 100vw, 35vw"
+                  loading="eager"
+                  decoding="async"
+                  data-smooth-img
+                  class="w-full h-full object-cover block"
+                />
+              </div>
             ) : (
               <div class="w-full aspect-square rounded-2xl bg-paper-warm flex flex-col items-center justify-center gap-2 text-ink-subtle p-8">
                 <Icon name="person" class="w-10 h-10" />
@@ -156,7 +160,7 @@ const avatarAsset = resolveAsset(site.intro.avatar);
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="group flex flex-wrap items-center justify-between gap-2 py-3 transition-colors"
+                  class="group flex flex-wrap items-center justify-between gap-2 py-3 transition-[color,opacity] duration-150 active:opacity-75"
                 >
                   <div class="flex items-center gap-3">
                     <span class="w-9 h-9 rounded-xl bg-cobalt-soft text-cobalt inline-flex items-center justify-center group-hover:bg-cobalt group-hover:text-white transition-colors">

@@ -27,7 +27,7 @@ const isPublishable = project.category === 'publishables';
     <a
       href={detailHref}
       class:list={[
-        'relative block overflow-hidden border-b border-hairline',
+        'img-frame relative block overflow-hidden border-b border-hairline',
         isContained
           ? 'aspect-[16/10] bg-paper-warm dot-grid-warm flex items-center justify-center p-4'
           : 'aspect-[16/10] bg-paper-warm',
@@ -39,6 +39,9 @@ const isPublishable = project.category === 'publishables';
           alt={project.posterAlt}
           widths={[480, 840]}
           sizes="(max-width: 768px) 100vw, 50vw"
+          loading="lazy"
+          decoding="async"
+          data-smooth-img
           class:list={[
             'block',
             isContained
