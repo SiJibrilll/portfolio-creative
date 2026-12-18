@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sijibrilll.github.io/portfolio-creative/sitemap-index.xml
