@@ -40,7 +40,7 @@ const isPublishable = project.category === 'publishables';
           widths={[480, 840]}
           sizes="(max-width: 768px) 100vw, 50vw"
           class:list={[
-            'block transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-[1.04]',
+            'block',
             isContained
               ? 'h-full w-auto max-w-full object-contain rounded-xl shadow-md'
               : 'w-full h-full object-cover',
