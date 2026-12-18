@@ -8,7 +8,6 @@ import {
   getArtworksData,
   getProjectsData,
   getSiteData,
-  STICKER_BG,
 } from '../lib/data';
 import { resolveAsset } from '../lib/assets';
 import { url } from '../lib/url';
@@ -31,261 +30,182 @@ const homeArtworks = artworks.filter((a) => a.featuredOnHome).slice(0, 3);
 ---
 
 <Layout title={site.seo.defaultTitle} description={site.seo.defaultDescription} activeNav="home">
-  <!-- Clean Masthead with Rotated Stickers -->
-  <section class="relative border-b border-ink-charcoal bg-light-surface-container-low py-gutter-md md:py-gutter-lg px-gutter-md md:px-gutter-lg">
-    <div class="max-w-7xl mx-auto flex flex-col gap-gutter-sm md:gap-gutter-md">
-      <div class="flex flex-wrap items-baseline justify-between gap-gutter-md">
-        <h1 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-pop-ink leading-tight md:leading-none">
-          {site.brand.name}
+  <!-- Opening Stage: Creator Intro + Featured Playable World -->
+  <section id="about" class="max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-16 md:pt-14 md:pb-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Left: Personal Creator Introduction (5 cols) -->
+      <div class="lg:col-span-5 flex flex-col gap-6">
+        <h1 class="font-display text-4xl sm:text-[2.85rem] font-extrabold tracking-[-0.03em] leading-[1.08] text-ink">
+          {site.intro.headlinePrefix}{' '}
+          <span class="text-cobalt">{site.intro.headlineAccent}</span>{' '}
+          {site.intro.headlineSuffix}
         </h1>
-        <span class="hidden lg:inline font-headline text-headline-lg uppercase text-light-on-surface leading-none">
-          {site.brand.tagline}
-        </span>
-      </div>
 
-      <!-- Rotated Die-Cut Stickers -->
-      <div class="flex flex-wrap items-center justify-between gap-gutter-sm md:gap-gutter-md">
-        <div class="flex flex-wrap items-center gap-gutter-sm md:gap-gutter-md">
-          {site.mastheadStickers.map((sticker) => (
-            <span
-              class:list={[
-                'inline-flex items-center gap-gutter-xs px-gutter-sm md:px-gutter-md py-gutter-xs rounded-full text-ink-charcoal border border-ink-charcoal sticker-ring transition-transform duration-200 ease-sticker-pop hover:rotate-0 hover:scale-105 cursor-default',
-                STICKER_BG[sticker.color] ?? 'bg-sticker-yellow',
-                sticker.rotate,
-              ]}
-            >
-              <Icon name={sticker.icon} class="w-3.5 h-3.5 md:w-4 md:h-4" />
-              <span class="font-label text-label-sm uppercase">{sticker.label}</span>
-            </span>
-          ))}
-        </div>
-        <p class="font-headline text-title-lg md:text-headline-md text-light-on-surface pt-gutter-xs md:pt-0">
-          {site.brand.quote}
+        <p class="text-base sm:text-[17px] text-ink-muted leading-relaxed max-w-prose">
+          {site.intro.summary}
         </p>
-      </div>
-    </div>
-  </section>
 
-  <!-- Spatial Floating Windows Stage + Right Filter Rail -->
-  <section class="max-w-7xl mx-auto px-gutter-lg py-gutter-xl">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-      <!-- Left/Center Windows Canvas (9 cols) -->
-      <div class="lg:col-span-9 relative">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-stretch">
-          <!-- HERO MEDIA Window: Developer Intro & Avatar (5 cols) -->
-          <article
-            id="about"
-            class="ui-card md:col-span-5 h-full flex flex-col rounded-lg bg-light-surface-container-lowest border border-ink-charcoal shadow-ink overflow-hidden"
+        <!-- Creator Portrait & Studio Note -->
+        <a
+          href={url('/profile')}
+          class="group inline-flex items-center gap-3.5 py-2 pr-4 pl-2 rounded-full bg-paper-subtle/80 border border-hairline w-fit hover:border-hairline-strong transition-colors"
+        >
+          {avatarAsset ? (
+            <Image
+              src={avatarAsset}
+              alt={site.profile.fullName}
+              widths={[96, 160]}
+              sizes="48px"
+              loading="eager"
+              class="w-11 h-11 rounded-full object-cover border border-hairline shrink-0"
+            />
+          ) : (
+            <span class="w-11 h-11 rounded-full bg-cobalt-tint text-cobalt inline-flex items-center justify-center shrink-0">
+              <Icon name="person" class="w-5 h-5" />
+            </span>
+          )}
+          <div class="flex flex-col leading-tight">
+            <span class="font-display font-bold text-sm text-ink group-hover:text-cobalt transition-colors">
+              {site.profile.fullName}
+            </span>
+            <span class="text-xs text-ink-subtle mt-0.5">
+              {site.profile.studioRole} · {site.profile.location}
+            </span>
+          </div>
+        </a>
+
+        <!-- Primary Actions -->
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href="#showcase"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-cobalt text-white font-semibold text-sm hover:bg-cobalt-hover transition-colors duration-150"
           >
-            <header class="flex items-center justify-between px-gutter-md py-gutter-sm bg-sticker-yellow border-b border-ink-charcoal">
-              <div class="flex items-center gap-gutter-xs">
-                <span class="w-2.5 h-2.5 rounded-full bg-light-primary border border-ink-charcoal"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-light-surface-container-lowest border border-ink-charcoal"></span>
+            <Icon name="play_arrow" class="w-4 h-4" />
+            <span>Browse Games &amp; Worlds</span>
+          </a>
+          <a
+            href={url('/gallery')}
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-paper-card text-ink border border-hairline-strong font-semibold text-sm hover:bg-paper-subtle transition-colors duration-150"
+          >
+            <span>Art Gallery</span>
+            <Icon name="arrow_forward" class="w-4 h-4" />
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Featured Playable Build Plate (7 cols) -->
+      {featuredProject && (
+        <article class="lg:col-span-7 rounded-2xl bg-paper-card border border-hairline plate-shadow overflow-hidden">
+          <a
+            href={url(`/projects/${featuredProject.slug}`)}
+            class="group block relative overflow-hidden bg-paper-subtle border-b border-hairline"
+          >
+            {featuredPoster ? (
+              <Image
+                src={featuredPoster}
+                alt={featuredProject.posterAlt}
+                widths={[640, 1100]}
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                loading="eager"
+                fetchpriority="high"
+                class="w-full aspect-[16/10] object-cover block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025]"
+              />
+            ) : (
+              <div class="w-full aspect-[16/10] flex flex-col items-center justify-center gap-2 text-ink-subtle p-8">
+                <Icon name="videogame_asset" class="w-10 h-10 text-cobalt" />
+                <span class="font-display font-bold text-ink">{featuredProject.title}</span>
               </div>
-            </header>
+            )}
+          </a>
 
-            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-md">
-              {avatarAsset ? (
-                <Image
-                  src={avatarAsset}
-                  alt={site.profile.fullName}
-                  widths={[320, 640]}
-                  sizes="(max-width: 768px) 100vw, 320px"
-                  class="w-full h-56 object-cover rounded-lg border border-ink-charcoal/15"
-                />
-              ) : (
-                <div class="w-full h-56 rounded-lg bg-light-surface-container flex flex-col items-center justify-center gap-gutter-xs text-center p-gutter-md">
-                  <Icon name="add_photo_alternate" class="w-7 h-7 text-light-on-surface-variant" />
-                  <span class="font-label text-label-md text-light-on-surface-variant">
-                    {site.intro.avatarPlaceholderTitle}
-                  </span>
-                  <span class="font-body text-body-sm text-light-on-surface-variant">
-                    {site.intro.avatarPlaceholderSubtitle}
-                  </span>
-                </div>
-              )}
-
+          <div class="p-6 sm:p-7 flex flex-col gap-5">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
               <div>
-                <h2 class="font-headline text-headline-md text-light-on-surface text-balance">
-                  {site.intro.headlinePrefix}{' '}
-                  <span class="text-light-primary">{site.intro.headlineAccent}</span>{' '}
-                  {site.intro.headlineSuffix}
+                <h2 class="font-display text-2xl sm:text-[1.75rem] font-extrabold tracking-[-0.025em] text-ink leading-tight">
+                  <a
+                    href={url(`/projects/${featuredProject.slug}`)}
+                    class="hover:text-cobalt transition-colors"
+                  >
+                    {featuredProject.title}
+                  </a>
                 </h2>
-                <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs text-pretty">
-                  {site.intro.summary}
+                <p class="text-xs font-mono text-ink-subtle mt-1">
+                  {featuredProject.subtitle}
                 </p>
               </div>
-
-              <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
-                <a
-                  href="#showcase"
-                  class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-ink-charcoal shadow-ink-sm transition-transform duration-100 ease-state-change hover:-translate-x-0.5 hover:-translate-y-0.5"
-                >
-                  <Icon name="play_arrow" class="w-4 h-4" />
-                  <span class="font-label text-label-md">Browse Games</span>
-                </a>
-                <a
-                  href={url('/profile')}
-                  class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-ink-charcoal shadow-ink-sm transition-transform duration-100 ease-state-change hover:-translate-x-0.5 hover:-translate-y-0.5"
-                >
-                  <Icon name="person" class="w-4 h-4" />
-                  <span class="font-label text-label-md">View Profile</span>
-                </a>
-              </div>
+              <span class="self-start px-3 py-1 rounded-full bg-marigold-tint text-ink text-xs font-semibold">
+                Featured Build
+              </span>
             </div>
-          </article>
 
-          <!-- FEATURED STAGE Window (7 cols) -->
-          {featuredProject && (
-            <article class="ui-card md:col-span-7 h-full flex flex-col rounded-lg bg-light-surface-container-lowest border border-ink-charcoal shadow-ink-lg overflow-hidden">
-              <header class="flex items-center justify-between px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary border-b border-ink-charcoal">
-                <div class="flex items-center gap-gutter-xs">
-                  <span class="w-2.5 h-2.5 rounded-full bg-sticker-yellow border border-ink-charcoal"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-light-surface-container-lowest border border-ink-charcoal"></span>
-                </div>
-                <span class="font-label text-label-sm uppercase tracking-wider opacity-90">Featured Build</span>
-              </header>
+            <p class="text-[15px] text-ink-muted leading-relaxed max-w-prose">
+              {featuredProject.summary}
+            </p>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-hairline">
+              <a
+                href={featuredProject.playUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-marigold text-ink font-bold text-sm hover:brightness-95 transition-all duration-150"
+              >
+                <Icon name="stadia_controller" class="w-4 h-4" />
+                <span>Play in Browser</span>
+              </a>
 
               <a
                 href={url(`/projects/${featuredProject.slug}`)}
-                class="relative block bg-light-surface-container border-b border-ink-charcoal overflow-hidden group"
+                class="ink-link text-sm font-semibold text-cobalt"
               >
-                {featuredPoster ? (
-                  <Image
-                    src={featuredPoster}
-                    alt={featuredProject.posterAlt}
-                    widths={[640, 1024]}
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    loading="eager"
-                    fetchpriority="high"
-                    class="w-full h-72 object-cover block transition-transform duration-200 ease-state-change group-hover:scale-[1.02]"
-                  />
-                ) : (
-                  <div class="w-full h-72 flex flex-col items-center justify-center gap-gutter-xs text-center p-gutter-lg">
-                    <Icon name="videogame_asset" class="w-10 h-10 text-light-primary" />
-                    <span class="font-title text-title-md text-light-on-surface">
-                      {featuredProject.title} — Key Art / GIF Slot
-                    </span>
-                    <span class="font-body text-body-sm text-light-on-surface-variant">
-                      16:9 · Drop gameplay screenshot or cover art here
-                    </span>
-                  </div>
-                )}
+                <span>Inspect Project</span>
+                <Icon name="arrow_forward" class="w-4 h-4" />
               </a>
-
-              <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
-                <div>
-                  <h3 class="font-display text-display-lg-mobile md:text-headline-lg uppercase text-light-on-surface">
-                    <a
-                      href={url(`/projects/${featuredProject.slug}`)}
-                      class="hover:text-light-primary transition-colors duration-100"
-                    >
-                      {featuredProject.title}
-                    </a>
-                  </h3>
-                  <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs max-w-prose text-pretty">
-                    {featuredProject.summary}
-                  </p>
-                </div>
-
-                <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
-                  <a
-                    href={url(`/projects/${featuredProject.slug}`)}
-                    class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline"
-                  >
-                    <span>Inspect Project Details</span>
-                    <Icon name="arrow_forward" class="w-4 h-4" />
-                  </a>
-
-                  <a
-                    href={featuredProject.playUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-sticker-yellow text-ink-charcoal border border-ink-charcoal shadow-ink-sm transition-transform duration-100 ease-state-change hover:-translate-x-0.5 hover:-translate-y-0.5"
-                  >
-                    <Icon name="stadia_controller" class="w-4 h-4" />
-                    <span class="font-label text-label-md">Play in Browser</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-          )}
-        </div>
-      </div>
-
-      <!-- Right Sidebar Rail: Genre Filter & Studio Telemetry (3 cols) -->
-      <aside class="lg:col-span-3 flex flex-col gap-gutter-md">
-        <div class="ui-card rounded-lg bg-light-surface-container-lowest border border-ink-charcoal shadow-ink overflow-hidden">
-          <header class="px-gutter-md py-gutter-sm bg-sticker-sky border-b border-ink-charcoal flex items-center justify-between">
-            <span class="font-label text-label-md text-ink-charcoal uppercase">FILTER CATALOG</span>
-            <Icon name="tune" class="w-4 h-4 text-ink-charcoal" />
-          </header>
-          <div class="p-gutter-md flex flex-col gap-gutter-sm" role="group" aria-label="Filter projects by category">
-            {categories.map((cat, idx) => {
-              const isDefault = idx === 0;
-              return (
-                <button
-                  type="button"
-                  data-filter={cat.id}
-                  aria-pressed={isDefault ? 'true' : 'false'}
-                  class:list={[
-                    'filter-btn w-full flex items-center justify-between px-gutter-md py-gutter-xs rounded-full border border-ink-charcoal shadow-ink-sm transition-colors duration-100 cursor-pointer',
-                    isDefault
-                      ? 'bg-light-primary text-light-on-primary'
-                      : 'bg-light-surface-container-lowest text-light-on-surface hover:bg-sticker-yellow',
-                  ]}
-                >
-                  <span class="font-label text-label-md">{cat.label}</span>
-                  <span class="font-label text-label-sm tabular-nums">
-                    {categoryCounts.get(cat.id) ?? 0}
-                  </span>
-                </button>
-              );
-            })}
+            </div>
           </div>
-        </div>
-
-        <!-- Recruiter Quick Specs Card -->
-        <div class="ui-card rounded-lg bg-light-surface-container-lowest border border-ink-charcoal shadow-ink p-gutter-md flex flex-col gap-gutter-sm">
-          <h3 class="font-label text-label-md uppercase text-light-primary">Recruiter Snapshot</h3>
-          <dl class="flex flex-col gap-gutter-xs text-body-sm">
-            {site.recruiterSnapshot.map((row, idx) => (
-              <div
-                class:list={[
-                  'flex items-center justify-between py-gutter-xs',
-                  idx < site.recruiterSnapshot.length - 1 && 'border-b border-light-outline-variant',
-                ]}
-              >
-                <dt class="font-body text-light-on-surface-variant">{row.label}</dt>
-                <dd class="font-label text-light-on-surface tabular-nums">{row.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </aside>
+        </article>
+      )}
     </div>
   </section>
 
-  <!-- Playable Games & Creative Projects Grid -->
-  <section id="showcase" class="max-w-7xl mx-auto px-gutter-lg pb-section">
-    <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-lg pb-gutter-sm border-b border-ink-charcoal">
-      <div>
-        <h2 class="font-headline text-headline-lg text-light-on-surface">
-          Creative Projects &amp; <span class="text-light-primary">Playable Builds</span>
+  <!-- Playable Games & Creative Projects -->
+  <section id="showcase" class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-20 border-t border-hairline">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div class="flex flex-col gap-1.5">
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-ink">
+          Creative Projects &amp; <span class="text-cobalt">Playable Builds</span>
         </h2>
-        <p class="font-body text-body-md text-light-on-surface-variant">
-          Play it in the browser or read about it!
+        <p class="text-base text-ink-muted">
+          Play it in the browser or read about the worlds behind them.
         </p>
       </div>
-      <span
-        id="visible-count"
-        class="font-label text-label-md px-gutter-md py-gutter-xs rounded-full bg-sticker-mint text-ink-charcoal border border-ink-charcoal tabular-nums"
-      >
-        Showing {projects.length} of {projects.length} projects
-      </span>
+
+      <!-- Clean Inline Category Filter -->
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by category">
+        {categories.map((cat, idx) => {
+          const isDefault = idx === 0;
+          return (
+            <button
+              type="button"
+              data-filter={cat.id}
+              aria-pressed={isDefault ? 'true' : 'false'}
+              class:list={[
+                'filter-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold transition-colors duration-150 cursor-pointer border',
+                isDefault
+                  ? 'bg-ink text-white border-ink'
+                  : 'bg-paper-card text-ink-muted border-hairline-strong hover:text-ink hover:bg-paper-subtle',
+              ]}
+            >
+              <span>{cat.label}</span>
+              <span class="text-xs font-mono opacity-75 tabular-nums">
+                {categoryCounts.get(cat.id) ?? 0}
+              </span>
+            </button>
+          );
+        })}
+      </div>
     </div>
 
-    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch">
       {projects.map((project) => (
         <ProjectCard project={project} />
       ))}
@@ -293,17 +213,17 @@ const homeArtworks = artworks.filter((a) => a.featuredOnHome).slice(0, 3);
       <div
         id="empty-filter-state"
         hidden
-        class="ui-card md:col-span-2 rounded-lg bg-light-surface-container-lowest border border-ink-charcoal shadow-ink p-gutter-xl text-center flex flex-col items-center gap-gutter-sm"
+        class="md:col-span-2 rounded-2xl bg-paper-card border border-hairline p-12 text-center flex flex-col items-center gap-3"
       >
-        <Icon name="inventory_2" class="w-9 h-9 text-light-on-surface-variant" />
-        <p class="font-title text-title-md text-light-on-surface">Nothing in this category yet</p>
-        <p class="font-body text-body-md text-light-on-surface-variant">
+        <Icon name="inventory_2" class="w-8 h-8 text-ink-subtle" />
+        <p class="font-display text-lg font-bold text-ink">Nothing in this category yet</p>
+        <p class="text-sm text-ink-muted">
           More projects and experiments will live here soon.
         </p>
         <button
           type="button"
           id="reset-filter-btn"
-          class="mt-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-ink-charcoal shadow-ink-sm font-label text-label-md cursor-pointer"
+          class="mt-2 px-5 py-2 rounded-full bg-cobalt text-white text-sm font-semibold cursor-pointer hover:bg-cobalt-hover transition-colors"
         >
           Show All Projects
         </button>
@@ -312,98 +232,101 @@ const homeArtworks = artworks.filter((a) => a.featuredOnHome).slice(0, 3);
   </section>
 
   <!-- Newest Artworks Showcase -->
-  <section id="artworks" class="max-w-7xl mx-auto px-gutter-lg pb-section">
-    <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-lg pb-gutter-sm border-b border-ink-charcoal">
-      <div>
-        <h2 class="font-headline text-headline-lg text-light-on-surface">
-          Newest <span class="text-light-primary">Artworks</span>
-        </h2>
-        <p class="font-body text-body-md text-light-on-surface-variant">
-          Recent illustrations and many more!
-        </p>
-      </div>
-      <a
-        href={url('/gallery')}
-        class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-sticker-yellow text-ink-charcoal border border-ink-charcoal shadow-ink-sm transition-transform duration-100 ease-state-change hover:-translate-x-0.5 hover:-translate-y-0.5"
-      >
-        <span class="font-label text-label-md">View All Artworks</span>
-        <Icon name="arrow_forward" class="w-4 h-4" />
-      </a>
-    </div>
+  <section id="artworks" class="bg-paper-subtle/60 border-t border-hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 md:py-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div class="flex flex-col gap-1.5">
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-ink">
+            Newest <span class="text-cobalt">Artworks</span>
+          </h2>
+          <p class="text-base text-ink-muted">
+            Character designs, illustrations, and 3D studies — human-made.
+          </p>
+        </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-start">
-      {homeArtworks.map((art, index) => {
-        const asset = resolveAsset(art.image);
-        return (
-          <a
-            href={url('/gallery')}
-            class="group flex flex-col gap-gutter-xs transition-transform duration-100 hover:-translate-y-0.5"
-          >
-            {asset ? (
-              <Image
-                src={asset}
-                alt={art.alt}
-                widths={[400, 720]}
-                sizes="(max-width: 768px) 100vw, 33vw"
-                class="w-full aspect-[5/4] object-cover block rounded-lg border border-ink-charcoal/15"
-              />
-            ) : (
-              <div class="w-full rounded-lg bg-light-surface-container aspect-[5/4] flex flex-col items-center justify-center gap-gutter-xs text-center p-gutter-md">
-                <Icon name="add_photo_alternate" class="w-7 h-7 text-light-on-surface-variant" />
-                <span class="font-label text-label-md text-light-on-surface-variant">
-                  Artwork Slot {String(index + 1).padStart(2, '0')}
-                </span>
+        <a
+          href={url('/gallery')}
+          class="ink-link text-sm font-semibold text-cobalt self-start sm:self-auto"
+        >
+          <span>View Full Gallery ({artworks.length})</span>
+          <Icon name="arrow_forward" class="w-4 h-4" />
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-7 items-start">
+        {homeArtworks.map((art, index) => {
+          const asset = resolveAsset(art.image);
+          return (
+            <a
+              href={url('/gallery')}
+              class="group flex flex-col gap-3"
+            >
+              <div class="rounded-2xl overflow-hidden bg-paper-card border border-hairline plate-shadow plate-shadow-hover">
+                {asset ? (
+                  <Image
+                    src={asset}
+                    alt={art.alt}
+                    widths={[420, 760]}
+                    sizes="(max-width: 640px) 100vw, 33vw"
+                    class="w-full aspect-[4/5] object-cover block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                  />
+                ) : (
+                  <div class="w-full aspect-[4/5] bg-paper-subtle flex flex-col items-center justify-center gap-2 text-ink-subtle p-6">
+                    <Icon name="add_photo_alternate" class="w-7 h-7" />
+                    <span class="text-sm font-medium">Artwork {String(index + 1).padStart(2, '0')}</span>
+                  </div>
+                )}
               </div>
-            )}
-            <span class="font-title text-title-md text-light-on-surface px-gutter-xs group-hover:text-light-primary transition-colors duration-100">
-              {art.title}
-            </span>
-          </a>
-        );
-      })}
+              <span class="font-display font-bold text-base text-ink group-hover:text-cobalt transition-colors px-1">
+                {art.title}
+              </span>
+            </a>
+          );
+        })}
+      </div>
     </div>
   </section>
 
-  <!-- Experience Section -->
-  <section id="experience" class="max-w-7xl mx-auto px-gutter-lg pb-section">
-    <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-lg pb-gutter-sm border-b border-ink-charcoal">
-      <div>
-        <h2 class="font-headline text-headline-lg text-light-on-surface">
-          Studio <span class="text-light-primary">Experience</span>
+  <!-- Studio Experience -->
+  <section id="experience" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 md:py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div class="lg:col-span-4 flex flex-col gap-2">
+        <h2 class="font-display text-3xl font-extrabold tracking-[-0.025em] text-ink">
+          Studio <span class="text-cobalt">Experience</span>
         </h2>
-        <p class="font-body text-body-md text-light-on-surface-variant">
+        <p class="text-[15px] text-ink-muted leading-relaxed">
           {site.experience.subtitle}
         </p>
       </div>
-      <span class="font-label text-label-md px-gutter-md py-gutter-xs rounded-full bg-sticker-yellow text-ink-charcoal border border-ink-charcoal">
-        {site.experience.badge}
-      </span>
-    </div>
 
-    <div class="flex flex-col gap-gutter-lg">
-      {site.experience.items.map((exp) => (
-        <article class="ui-card rounded-lg bg-light-surface-container-lowest border border-ink-charcoal shadow-ink p-gutter-lg flex flex-col gap-gutter-md">
-          <header class="flex flex-wrap items-start justify-between gap-gutter-sm">
-            <div>
-              <h3 class="font-title text-title-lg text-light-on-surface">{exp.role}</h3>
-              <p class="font-title text-title-md text-light-primary">{exp.studio}</p>
-            </div>
-            <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-sticker-mint text-ink-charcoal border border-ink-charcoal">
-              {exp.status}
-            </span>
-          </header>
-          <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
-            {exp.description}
-          </p>
-          <footer class="flex flex-wrap items-center gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
-            {exp.tags.map((tag) => (
-              <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-ink-charcoal">
-                {tag}
+      <div class="lg:col-span-8 flex flex-col gap-6">
+        {site.experience.items.map((exp) => (
+          <article class="rounded-2xl bg-paper-card border border-hairline plate-shadow p-6 sm:p-7 flex flex-col gap-4">
+            <header class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h3 class="font-display text-xl font-bold text-ink">{exp.role}</h3>
+                <p class="text-sm font-semibold text-cobalt mt-0.5">{exp.studio}</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-moss-tint text-moss text-xs font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-moss" aria-hidden="true"></span>
+                <span>{exp.status}</span>
               </span>
-            ))}
-          </footer>
-        </article>
-      ))}
+            </header>
+
+            <p class="text-[15px] text-ink-muted leading-relaxed max-w-prose">
+              {exp.description}
+            </p>
+
+            <footer class="flex flex-wrap items-center gap-2 pt-3 border-t border-hairline">
+              {exp.tags.map((tag) => (
+                <span class="px-3 py-1 rounded-full bg-paper-subtle text-ink-muted text-xs font-medium">
+                  {tag}
+                </span>
+              ))}
+            </footer>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -413,7 +336,6 @@ const homeArtworks = artworks.filter((a) => a.featuredOnHome).slice(0, 3);
 <script>
   const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
   const cards = document.querySelectorAll<HTMLElement>('.project-card');
-  const countLabel = document.getElementById('visible-count');
   const emptyState = document.getElementById('empty-filter-state');
   const resetFilterBtn = document.getElementById('reset-filter-btn');
 
@@ -424,11 +346,14 @@ const homeArtworks = artworks.filter((a) => a.featuredOnHome).slice(0, 3);
       filterBtns.forEach((b) => {
         const isSelected = b === btn;
         b.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-        b.classList.toggle('bg-light-primary', isSelected);
-        b.classList.toggle('text-light-on-primary', isSelected);
-        b.classList.toggle('bg-light-surface-container-lowest', !isSelected);
-        b.classList.toggle('text-light-on-surface', !isSelected);
-        b.classList.toggle('hover:bg-sticker-yellow', !isSelected);
+        b.classList.toggle('bg-ink', isSelected);
+        b.classList.toggle('text-white', isSelected);
+        b.classList.toggle('border-ink', isSelected);
+        b.classList.toggle('bg-paper-card', !isSelected);
+        b.classList.toggle('text-ink-muted', !isSelected);
+        b.classList.toggle('border-hairline-strong', !isSelected);
+        b.classList.toggle('hover:text-ink', !isSelected);
+        b.classList.toggle('hover:bg-paper-subtle', !isSelected);
       });
 
       let visible = 0;
@@ -440,9 +365,6 @@ const homeArtworks = artworks.filter((a) => a.featuredOnHome).slice(0, 3);
 
       if (emptyState) {
         emptyState.hidden = visible > 0;
-      }
-      if (countLabel) {
-        countLabel.textContent = `Showing ${visible} of ${cards.length} projects`;
       }
     });
   });

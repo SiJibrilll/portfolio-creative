@@ -5,32 +5,33 @@ import { getSiteData } from '../lib/data';
 const site = getSiteData();
 ---
 
-<section class="max-w-7xl mx-auto px-gutter-lg pb-section">
-  <div class="ui-card rounded-lg bg-light-surface-container-lowest border border-ink-charcoal shadow-ink p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
-    <div>
-      <h2 class="font-title text-title-lg text-light-on-surface">
+<section class="bg-paper-subtle border-t border-hairline">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 md:py-20 flex flex-col md:flex-row md:items-center justify-between gap-8">
+    <div class="max-w-xl flex flex-col gap-2">
+      <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-ink">
         {site.contactCta.title}
       </h2>
-      <p class="font-body text-body-md text-light-on-surface-variant">
+      <p class="text-base text-ink-muted leading-relaxed">
         {site.contactCta.subtitle}
       </p>
     </div>
-    <div class="flex flex-wrap items-center gap-gutter-sm">
+
+    <div class="flex flex-wrap items-center gap-3 shrink-0">
       <a
         href={`mailto:${site.profile.email}`}
-        class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary border border-ink-charcoal shadow-ink-sm transition-transform duration-100 ease-state-change hover:-translate-x-0.5 hover:-translate-y-0.5"
+        class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-cobalt text-white font-semibold text-sm hover:bg-cobalt-hover transition-colors duration-150"
       >
         <Icon name="mail" class="w-4 h-4" />
-        <span class="font-label text-label-lg">Email Me</span>
+        <span>Email Me</span>
       </a>
       <a
         href={site.profile.whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-sticker-mint text-ink-charcoal border border-ink-charcoal shadow-ink-sm transition-transform duration-100 ease-state-change hover:-translate-x-0.5 hover:-translate-y-0.5"
+        class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-paper-card text-moss border border-moss/25 font-semibold text-sm hover:bg-moss-tint transition-colors duration-150"
       >
         <Icon name="chat" class="w-4 h-4" />
-        <span class="font-label text-label-lg">WhatsApp</span>
+        <span>WhatsApp</span>
       </a>
     </div>
   </div>

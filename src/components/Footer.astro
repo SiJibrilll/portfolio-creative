@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro';
+import { getSiteData } from '../lib/data';
+import { url } from '../lib/url';
+
+const site = getSiteData();
+---
+
+<footer class="border-t border-hairline bg-paper mt-auto">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 flex flex-col gap-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="max-w-md flex flex-col gap-2">
+        <p class="font-display text-lg font-bold tracking-[-0.02em] text-ink">
+          {site.profile.fullName}
+        </p>
+        <p class="text-sm text-ink-muted leading-relaxed">
+          “{site.brand.quote}”
+        </p>
+        <p class="text-xs font-mono text-ink-subtle">
+          {site.profile.studioRole} · {site.profile.location}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium text-ink-muted">
+        <a href={url('/#showcase')} class="hover:text-cobalt transition-colors">Projects</a>
+        <a href={url('/gallery')} class="hover:text-cobalt transition-colors">Gallery</a>
+        <a href={url('/profile')} class="hover:text-cobalt transition-colors">About</a>
+        {site.profile.socials.map((social) => (
+          <a
+            href={social.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 hover:text-cobalt transition-colors"
+          >
+            <span>{social.name}</span>
+            <Icon name="open_in_new" class="w-3 h-3 opacity-60" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</footer>

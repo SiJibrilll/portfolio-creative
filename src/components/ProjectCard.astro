@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import { getCategoryBadgeBg, type ProjectItem } from '../lib/data';
+import type { ProjectItem } from '../lib/data';
 import { resolveAsset } from '../lib/assets';
 import { url } from '../lib/url';
 
@@ -12,84 +12,95 @@ interface Props {
 const { project } = Astro.props;
 const coverAsset = resolveAsset(project.coverImage, project.slug);
 const detailHref = url(`/projects/${project.slug}`);
-const badgeBg = getCategoryBadgeBg(project.category, project.badgeColor);
 const isContained = project.coverFit === 'contain';
+const isPublishable = project.category === 'publishables';
 ---
 
 <article
   data-category={project.category}
-  class="ui-card project-card h-full rounded-lg bg-light-surface-container-lowest border border-ink-charcoal shadow-ink p-gutter-md flex flex-col justify-between gap-gutter-md"
+  class="project-card group h-full flex flex-col justify-between rounded-2xl bg-paper-card border border-hairline plate-shadow plate-shadow-hover overflow-hidden"
 >
-  <div class="flex flex-col gap-gutter-md">
+  <div class="flex flex-col">
     <a
       href={detailHref}
       class:list={[
-        'relative block group overflow-hidden rounded-lg',
-        isContained && 'w-full h-52 bg-light-surface-container border border-ink-charcoal/15 flex items-center justify-center p-gutter-xs',
+        'relative block overflow-hidden border-b border-hairline',
+        isContained
+          ? 'aspect-[16/10] bg-paper-subtle flex items-center justify-center p-4'
+          : 'aspect-[16/10] bg-paper-subtle',
       ]}
     >
       {coverAsset ? (
         <Image
           src={coverAsset}
           alt={project.posterAlt}
-          widths={[480, 800]}
+          widths={[480, 840]}
           sizes="(max-width: 768px) 100vw, 50vw"
           class:list={[
-            'block transition-transform duration-200 ease-state-change group-hover:scale-[1.02]',
+            'block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]',
             isContained
-              ? 'h-full w-auto max-w-full object-contain rounded shadow-sm'
-              : 'w-full h-52 object-cover rounded-lg border border-ink-charcoal/15',
+              ? 'h-full w-auto max-w-full object-contain rounded-lg shadow-sm'
+              : 'w-full h-full object-cover',
           ]}
         />
       ) : (
-        <div class="w-full h-52 rounded-lg bg-light-surface-container flex flex-col items-center justify-center gap-gutter-xs text-center p-gutter-md">
-          <Icon name="add_photo_alternate" class="w-7 h-7 text-light-on-surface-variant" />
-          <span class="font-label text-label-md text-light-on-surface-variant">Cover Art Slot · 16:9</span>
+        <div class="w-full h-full flex flex-col items-center justify-center gap-2 text-center p-6 text-ink-subtle">
+          <Icon name="add_photo_alternate" class="w-7 h-7" />
+          <span class="text-sm font-medium">{project.title}</span>
         </div>
       )}
-      <span
-        class:list={[
-          'absolute top-gutter-sm right-gutter-sm px-gutter-sm py-gutter-xs rounded-full text-ink-charcoal border border-ink-charcoal font-label text-label-sm',
-          badgeBg,
-          project.badgeRotate,
-        ]}
-      >
-        {project.categoryLabel}
-      </span>
     </a>
 
-    <header class="flex items-start justify-between gap-gutter-sm">
-      <div>
-        <h3 class="font-title text-title-lg text-light-on-surface">
-          <a href={detailHref} class="hover:text-light-primary transition-colors duration-100">
-            {project.title}
-          </a>
-        </h3>
-        <p class="font-body text-body-sm text-light-on-surface-variant">{project.subtitle}</p>
-      </div>
-    </header>
+    <div class="p-6 flex flex-col gap-3">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <h3 class="font-display text-xl font-bold tracking-[-0.02em] text-ink leading-snug">
+            <a
+              href={detailHref}
+              class="hover:text-cobalt transition-colors duration-150"
+            >
+              {project.title}
+            </a>
+          </h3>
+          <p class="text-xs font-mono text-ink-subtle mt-1">
+            {project.subtitle}
+          </p>
+        </div>
 
-    <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
-      {project.summary}
-    </p>
+        <span
+          class:list={[
+            'shrink-0 px-2.5 py-1 rounded-full text-xs font-semibold',
+            isPublishable
+              ? 'bg-moss-tint text-moss'
+              : 'bg-cobalt-tint text-cobalt',
+          ]}
+        >
+          {project.specs.category}
+        </span>
+      </div>
+
+      <p class="text-[15px] text-ink-muted leading-relaxed">
+        {project.summary}
+      </p>
+    </div>
   </div>
 
-  <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+  <footer class="px-6 py-4 border-t border-hairline flex items-center justify-between gap-4 bg-paper/40">
     <a
       href={project.playUrl}
       target="_blank"
       rel="noopener noreferrer"
-      class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-ink-charcoal shadow-ink-sm transition-transform duration-100 hover:-translate-y-0.5"
+      class="inline-flex items-center gap-1.5 text-sm font-semibold text-cobalt hover:text-cobalt-hover transition-colors"
     >
-      <Icon name={project.category === 'publishables' ? 'description' : 'play_arrow'} class="w-4 h-4" />
-      <span class="font-label text-label-md">{project.ctaLabel}</span>
+      <Icon name={isPublishable ? 'description' : 'play_arrow'} class="w-4 h-4" />
+      <span>{project.ctaLabel}</span>
     </a>
 
     <a
       href={detailHref}
-      class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-ink-charcoal shadow-ink-sm hover:bg-sticker-yellow transition-colors duration-100"
+      class="ink-link text-sm font-medium text-ink-muted hover:text-ink transition-colors"
     >
-      <span class="font-label text-label-md">Details</span>
+      <span>Details</span>
       <Icon name="arrow_forward" class="w-3.5 h-3.5" />
     </a>
   </footer>

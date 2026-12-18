@@ -8,14 +8,14 @@ const site = getSiteData();
 <dialog
   id="resume-dialog"
   aria-labelledby="resume-dialog-title"
-  class="w-[calc(100%-2rem)] max-w-md rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-ink-charcoal shadow-ink-lg p-0"
+  class="w-[calc(100%-2rem)] max-w-lg rounded-2xl bg-paper-card text-ink border border-hairline plate-shadow p-0 overflow-hidden"
 >
-  <header class="flex items-start justify-between gap-gutter-md px-gutter-lg py-gutter-md bg-sticker-mint border-b border-ink-charcoal">
+  <header class="flex items-start justify-between gap-4 px-6 py-5 border-b border-hairline bg-paper-subtle/60">
     <div>
-      <h2 id="resume-dialog-title" class="font-title text-title-lg text-ink-charcoal">
+      <h2 id="resume-dialog-title" class="font-display text-xl font-bold tracking-[-0.02em] text-ink">
         {site.resumeModal.title}
       </h2>
-      <p class="font-body text-body-sm text-ink-charcoal">
+      <p class="text-sm text-ink-muted mt-0.5">
         {site.resumeModal.subtitle}
       </p>
     </div>
@@ -23,27 +23,27 @@ const site = getSiteData();
       type="button"
       id="close-resume-dialog"
       aria-label="Close dialog"
-      class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-lowest border border-ink-charcoal hover:bg-light-surface-container cursor-pointer"
+      class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-paper-card text-ink-muted border border-hairline hover:text-ink hover:bg-paper-subtle transition-colors cursor-pointer shrink-0"
     >
       <Icon name="close" class="w-4 h-4" />
     </button>
   </header>
 
-  <div class="p-gutter-lg flex flex-col gap-gutter-md">
-    <p class="font-body text-body-md text-light-on-surface">
+  <div class="p-6 flex flex-col gap-5">
+    <p class="text-[15px] text-ink-muted leading-relaxed">
       {site.resumeModal.summary}
     </p>
-    <div class="rounded-lg bg-light-surface-container-low border border-ink-charcoal p-gutter-md flex flex-col gap-gutter-xs">
+    <ul class="rounded-xl bg-paper-subtle/70 border border-hairline p-4 flex flex-col gap-2 text-sm text-ink">
       {site.resumeModal.details.map((line) => (
-        <span class="font-label text-label-md text-light-on-surface">{line}</span>
+        <li class="leading-snug tabular-nums">{line}</li>
       ))}
-    </div>
+    </ul>
   </div>
 
-  <footer class="flex items-center justify-between gap-gutter-sm px-gutter-lg py-gutter-md bg-light-surface-container-low border-t border-light-outline-variant">
+  <footer class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 bg-paper border-t border-hairline">
     <a
       href={`mailto:${site.profile.email}`}
-      class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline"
+      class="inline-flex items-center gap-2 text-sm font-semibold text-cobalt hover:underline"
     >
       <Icon name="mail" class="w-4 h-4" />
       <span>{site.profile.email}</span>
@@ -51,9 +51,9 @@ const site = getSiteData();
     <button
       type="button"
       id="done-resume-dialog"
-      class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-ink-charcoal shadow-ink-sm cursor-pointer"
+      class="px-5 py-2 rounded-full bg-ink text-white text-sm font-semibold hover:bg-cobalt transition-colors cursor-pointer"
     >
-      <span class="font-label text-label-lg">Done</span>
+      Done
     </button>
   </footer>
 </dialog>

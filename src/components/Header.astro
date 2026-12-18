@@ -12,65 +12,62 @@ const site = getSiteData();
 
 const navLinkClass = (isActive: boolean) =>
   isActive
-    ? 'font-label text-label-lg text-light-primary transition-colors duration-100'
-    : 'font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-100';
+    ? 'text-[15px] font-semibold text-cobalt transition-colors duration-150'
+    : 'text-[15px] font-medium text-ink-muted hover:text-ink transition-colors duration-150';
 
 const mobileLinkClass = (isActive: boolean) =>
   isActive
-    ? 'flex items-center justify-between px-gutter-md py-gutter-sm rounded-lg bg-light-primary text-light-on-primary border border-ink-charcoal font-label text-label-lg'
-    : 'flex items-center justify-between px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-ink-charcoal/20 hover:bg-sticker-yellow font-label text-label-lg transition-colors duration-100';
+    ? 'flex items-center justify-between px-4 py-2.5 rounded-xl bg-cobalt-tint text-cobalt font-semibold text-[15px]'
+    : 'flex items-center justify-between px-4 py-2.5 rounded-xl bg-paper-card text-ink hover:bg-paper-subtle font-medium text-[15px] border border-hairline transition-colors duration-150';
 ---
 
-<header class="sticky top-0 z-40 bg-light-surface border-b border-ink-charcoal px-gutter-md md:px-gutter-lg py-gutter-sm">
-  <div class="max-w-7xl mx-auto flex items-center justify-between gap-gutter-sm md:gap-gutter-md">
-    <div class="flex items-center gap-gutter-md min-w-0">
-      <a href={url('/#top')} class="inline-flex items-center gap-gutter-sm group min-w-0">
-        <span class="w-7 h-7 shrink-0 rounded-full bg-light-primary text-light-on-primary border border-ink-charcoal inline-flex items-center justify-center shadow-ink-sm">
-          <Icon name="stadia_controller" class="w-4 h-4" />
-        </span>
-        <span class="font-display text-title-md sm:text-headline-sm uppercase tracking-wide text-light-on-surface truncate">
-          {site.brand.name}
-        </span>
-      </a>
-      <span class="hidden xl:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-sticker-mint text-ink-charcoal border border-ink-charcoal font-label text-label-sm shrink-0">
-        <Icon name="work" class="w-3.5 h-3.5" />
-        <span>{site.brand.roleBadge}</span>
+<header class="sticky top-0 z-40 bg-paper/92 backdrop-blur-md border-b border-hairline">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+    <a href={url('/')} class="inline-flex items-center gap-2.5 group min-w-0">
+      <span
+        class="w-3 h-3 rounded-full bg-marigold ring-4 ring-marigold-tint transition-transform duration-200 group-hover:scale-110 shrink-0"
+        aria-hidden="true"
+      ></span>
+      <span class="font-display text-lg font-bold tracking-[-0.02em] text-ink truncate">
+        Jibrilian
       </span>
-    </div>
+      <span class="hidden lg:inline text-sm text-ink-subtle font-normal truncate">
+        · Kedathon Works
+      </span>
+    </a>
 
     <!-- Desktop Navigation -->
-    <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg shrink-0">
+    <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7 shrink-0">
       <a href={url('/#showcase')} class={navLinkClass(active === 'projects')}>Projects</a>
       <a href={url('/gallery')} class={navLinkClass(active === 'gallery')}>Gallery</a>
-      <a href={url('/#experience')} class={navLinkClass(false)}>Experience</a>
       <a href={url('/profile')} class={navLinkClass(active === 'profile')}>About</a>
       <a
         href={site.profile.itchUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class={navLinkClass(false)}
+        class="inline-flex items-center gap-1 text-[15px] font-medium text-ink-muted hover:text-ink transition-colors duration-150"
       >
-        itch.io
+        <span>itch.io</span>
+        <Icon name="open_in_new" class="w-3.5 h-3.5 opacity-60" />
       </a>
       <button
         type="button"
         data-open-resume
-        class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-primary shadow-pop transition-transform duration-100 ease-state-change hover:-translate-x-0.5 hover:-translate-y-0.5 cursor-pointer"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cobalt text-white text-sm font-semibold hover:bg-cobalt-hover transition-colors duration-150 cursor-pointer"
       >
-        <Icon name="description" class="w-4 h-4" />
-        <span class="font-label text-label-md">Resume &amp; Contact</span>
+        <span>Resume &amp; Contact</span>
       </button>
     </nav>
 
-    <!-- Mobile Actions (Single compact row) -->
-    <div class="flex md:hidden items-center gap-gutter-sm shrink-0">
+    <!-- Mobile Menu Button -->
+    <div class="flex md:hidden items-center">
       <button
         type="button"
         id="mobile-menu-btn"
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
         aria-label="Toggle navigation menu"
-        class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-ink-charcoal shadow-ink-sm active:translate-y-0.5 cursor-pointer"
+        class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-paper-card text-ink border border-hairline-strong hover:bg-paper-subtle transition-colors duration-150 cursor-pointer"
       >
         <span id="mobile-menu-icon-open"><Icon name="menu" class="w-5 h-5" /></span>
         <span id="mobile-menu-icon-close" hidden><Icon name="close" class="w-5 h-5" /></span>
@@ -83,42 +80,37 @@ const mobileLinkClass = (isActive: boolean) =>
     id="mobile-nav-drawer"
     aria-label="Mobile navigation"
     hidden
-    class="md:hidden max-w-7xl mx-auto mt-gutter-sm pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-sm pb-gutter-xs"
+    class="md:hidden border-t border-hairline bg-paper px-5 py-4 flex flex-col gap-3"
   >
-    <div class="grid grid-cols-2 gap-gutter-sm">
+    <div class="grid grid-cols-2 gap-2.5">
       <a href={url('/#showcase')} class:list={['mobile-nav-link', mobileLinkClass(active === 'projects')]}>
         <span>Projects</span>
       </a>
       <a href={url('/gallery')} class:list={['mobile-nav-link', mobileLinkClass(active === 'gallery')]}>
         <span>Gallery</span>
       </a>
-      <a href={url('/#experience')} class:list={['mobile-nav-link', mobileLinkClass(false)]}>
-        <span>Experience</span>
-      </a>
       <a href={url('/profile')} class:list={['mobile-nav-link', mobileLinkClass(active === 'profile')]}>
         <span>About</span>
       </a>
-    </div>
-
-    <div class="flex items-center gap-gutter-sm pt-gutter-xs">
-      <button
-        type="button"
-        data-open-resume
-        class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary border border-ink-charcoal shadow-ink-sm font-label text-label-md cursor-pointer"
-      >
-        <Icon name="description" class="w-4 h-4" />
-        <span>Resume &amp; Contact</span>
-      </button>
       <a
         href={site.profile.itchUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-sticker-yellow text-ink-charcoal border border-ink-charcoal shadow-ink-sm font-label text-label-md"
+        class:list={['mobile-nav-link', mobileLinkClass(false)]}
       >
         <span>itch.io</span>
-        <Icon name="open_in_new" class="w-3.5 h-3.5" />
+        <Icon name="open_in_new" class="w-3.5 h-3.5 opacity-60" />
       </a>
     </div>
+
+    <button
+      type="button"
+      data-open-resume
+      class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-cobalt text-white font-semibold text-sm hover:bg-cobalt-hover transition-colors duration-150 cursor-pointer"
+    >
+      <Icon name="description" class="w-4 h-4" />
+      <span>Resume &amp; Contact</span>
+    </button>
   </nav>
 </header>
 
